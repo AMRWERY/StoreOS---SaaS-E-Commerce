@@ -48,28 +48,29 @@
           class="flex flex-col sm:flex-row sm:flex-wrap justify-center gap-4 mb-16"
         >
           <!-- A: account first → dashboard register -->
-          <a
+          <!-- <a
             :href="dashboardUrl('/auth/register')"
             target="_blank"
             rel="noopener noreferrer"
             class="group bg-brand hover:bg-brand-hover px-8 py-4 rounded-lg font-bold text-lg shadow-lg shadow-brand/20 transition text-center"
           >
             {{ t("home.hero.startFreeTrial") }}
-          </a>
+          </a> -->
 
           <!-- B: builder first → try it with no account -->
           <a
             :href="builderUrl()"
             target="_blank"
             rel="noopener noreferrer"
-            class="group bg-bg-elevated hover:bg-white/10 border border-brand/40 text-tx-primary px-8 py-4 rounded-lg font-bold text-lg transition flex items-center justify-center gap-2"
+            class="group bg-brand hover:bg-brand-hover px-8 py-4 rounded-lg font-bold text-lg shadow-lg shadow-brand/20 transition text-center"
           >
-            <Icon
+            <!-- <Icon
               name="ph:paint-brush-bold"
               class="text-xl text-brand"
               aria-hidden="true"
-            />
-            {{ t("home.hero.tryBuilder") }}
+            /> -->
+            {{ t("home.hero.startFreeTrial") }}
+            <!-- {{ t("home.hero.tryBuilder") }} -->
           </a>
 
           <LazyVButton
