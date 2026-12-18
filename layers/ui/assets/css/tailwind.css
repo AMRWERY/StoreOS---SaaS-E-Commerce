@@ -4,10 +4,10 @@
 
 /* Tailwind v4 does not scan node_modules (where layers are linked), so list layer sources explicitly.
    App files are detected automatically from each app's root. */
-@source "~/components";
-@source "~/core/composables";
-@source "~/core/utils";
-@source "~/core/types";
+@source "../../components";
+@source "../../../core/composables";
+@source "../../../core/utils";
+@source "../../../core/types";
 
 /* Previous config used darkMode: "class" */
 @custom-variant dark (&:where(.dark, .dark *));

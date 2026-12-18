@@ -284,7 +284,7 @@
   </section>
 
   <!-- Trial Modal -->
-  <LazyVDialog v-model="isTrialOpen" max-width="440px">
+  <LazyVDialog v-model="isTrialOpen" max-width="md">
     <template #title>
       <div class="flex items-center gap-2">
         <span

@@ -4,9 +4,9 @@
       <Transition name="modal">
         <div v-if="modelValue" class="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6"
           @click.self="close">
-          <div class="absolute inset-0 bg-bg-overlay backdrop-blur-sm transition-opacity" @click="close"></div>
+          <div class="dialog-backdrop absolute inset-0 bg-bg-base/70 backdrop-blur-sm" @click="close"></div>
           <div
-            class="relative bg-bg-primary border border-border-subtle shadow-2xl rounded-xl w-full flex flex-col overflow-hidden transition-all transform z-10"
+            class="dialog-panel relative bg-bg-primary border border-border-subtle shadow-2xl rounded-xl w-full flex flex-col overflow-hidden transition-all transform z-10"
             :class="maxWidthClass">
             <!-- Header-less mode: floating close button only -->
             <button v-if="hideHeader && !hideClose" @click="close" aria-label="Close"
@@ -22,7 +22,7 @@
                 <slot name="title">{{ title }}</slot>
               </h3>
               <button v-if="!hideClose" @click="close"
-                class="text-tx-secondary hover:text-tx-primary transition-colors p-1.5 rounded-lg hover:bg-bg-elevated">
+                class="text-tx-secondary hover:text-tx-primary transition-colors p-1.5 rounded-lg hover:bg-bg-elevated flex items-center justify-center">
                 <Icon name="ph:x-bold" class="w-4 h-4" />
               </button>
             </div>
@@ -89,21 +89,29 @@ const maxWidthClass = computed(() => {
 </script>
 
 <style scoped>
+/* The wrapper itself never fades; the backdrop and the panel animate on their own, so the dim and
+   blur start together with the dialog instead of popping in after it. The wrapper only declares the
+   duration so Vue keeps it mounted while the children leave. */
 .modal-enter-active,
 .modal-leave-active {
-  transition: all 0.25s ease;
+  transition: opacity 0.2s ease;
 }
 
-.modal-enter-from,
-.modal-leave-to {
+.modal-enter-active .dialog-backdrop,
+.modal-leave-active .dialog-backdrop,
+.modal-enter-active .dialog-panel,
+.modal-leave-active .dialog-panel {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.modal-enter-from .dialog-backdrop,
+.modal-leave-to .dialog-backdrop {
   opacity: 0;
 }
 
-.modal-enter-from .relative {
-  transform: scale(0.95) translateY(10px);
-}
-
-.modal-leave-to .relative {
+.modal-enter-from .dialog-panel,
+.modal-leave-to .dialog-panel {
+  opacity: 0;
   transform: scale(0.95) translateY(10px);
 }
 </style>
