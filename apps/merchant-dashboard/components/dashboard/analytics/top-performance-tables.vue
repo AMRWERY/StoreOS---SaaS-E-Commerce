@@ -42,7 +42,7 @@
             </template>
 
             <template #cell(revenue)="{ item }">
-              <span class="font-bold text-sm">{{ item.revenue }}</span>
+              <span class="font-bold text-sm font-mono">{{ formatMoney(item.revenue) }}</span>
             </template>
           </LazyVTable>
         </div>
@@ -86,7 +86,7 @@
             </template>
 
             <template #cell(spent)="{ item }">
-              <span class="font-bold text-sm">{{ item.spent }}</span>
+              <span class="font-bold text-sm font-mono">{{ formatMoney(item.spent) }}</span>
             </template>
           </LazyVTable>
         </div>
@@ -96,6 +96,7 @@
 </template>
 
 <script lang="ts" setup>
+const { formatMoney } = useCurrency();
 import type { TableHeader } from "@storeos/ui/types/VTable";
 import type { Product, Customer } from "@/types/analytics";
 

@@ -29,11 +29,6 @@
           :label="t('platform.config.general.locale')"
           :options="localeOptions"
         />
-        <LazyVSelectInput
-          v-model="config.general.currency"
-          :label="t('platform.config.general.currency')"
-          :options="currencyOptions"
-        />
         <LazyVInput
           :model-value="config.general.trialDays"
           type="number"
@@ -267,7 +262,6 @@ const localeOptions = computed(() => [
   { value: "en", label: t("platform.config.locales.en") },
   { value: "ar", label: t("platform.config.locales.ar") },
 ]);
-const currencyOptions = ["EGP", "SAR", "AED", "USD"];
 
 const rateHeaders = computed(() => [
   { label: t("platform.config.fees.endpoint"), key: "key" },

@@ -46,7 +46,7 @@
         </template>
         <template #cell(gmv)="{ item }">
           <span class="font-mono text-xs text-tx-primary"
-            >{{ t("platform.common.egp") }} {{ num(item.gmv) }}</span
+            >{{ money(item.gmv) }}</span
           >
         </template>
         <template #cell(signupDate)="{ item }">
@@ -71,7 +71,7 @@ definePageMeta({ layout: "platform" });
 
 const { t } = useI18n();
 const localePath = useLocalePath();
-const { num } = usePlatformFormat();
+const { money } = usePlatformFormat();
 const tones = usePlatformTones();
 
 useSeoMeta({

@@ -42,9 +42,9 @@
                 {{ c.p.title }}
               </h4>
               <div class="mt-1 flex items-baseline gap-2 text-white">
-                <span class="text-base font-bold">{{ formatPrice(c.p.price) }}</span>
+                <span class="text-base font-bold">{{ formatMoney(c.p.price) }}</span>
                 <span v-if="c.p.compareAt" class="text-xs line-through opacity-70">{{
-                  formatPrice(c.p.compareAt)
+                  formatMoney(c.p.compareAt)
                 }}</span>
               </div>
               <button
@@ -97,10 +97,10 @@
             <div class="flex shrink-0 flex-col items-end gap-2">
               <div class="text-end">
                 <p class="text-sm font-bold text-neutral-900">
-                  {{ formatPrice(c.p.price) }}
+                  {{ formatMoney(c.p.price) }}
                 </p>
                 <p v-if="c.p.compareAt" class="text-xs text-neutral-400 line-through">
-                  {{ formatPrice(c.p.compareAt) }}
+                  {{ formatMoney(c.p.compareAt) }}
                 </p>
               </div>
               <button
@@ -131,7 +131,7 @@
               }}</span>
               <span class="mt-0.5 block text-xs text-neutral-400">{{ c.p.category }}</span>
               <span class="mt-2 block text-sm font-bold text-neutral-900">{{
-                formatPrice(c.p.price)
+                formatMoney(c.p.price)
               }}</span>
             </span>
           </a>
@@ -157,7 +157,7 @@
             </p>
             <div class="mt-3 flex items-center justify-between gap-2">
               <span class="text-sm font-bold text-neutral-900">{{
-                formatPrice(c.p.price)
+                formatMoney(c.p.price)
               }}</span>
               <button
                 type="button"
@@ -193,10 +193,10 @@
               <p class="text-sm font-medium text-neutral-900">{{ c.p.title }}</p>
               <div class="flex items-center gap-2">
                 <span class="text-sm font-bold text-neutral-900">{{
-                  formatPrice(c.p.price)
+                  formatMoney(c.p.price)
                 }}</span>
                 <span v-if="c.p.compareAt" class="text-xs text-neutral-400 line-through">{{
-                  formatPrice(c.p.compareAt)
+                  formatMoney(c.p.compareAt)
                 }}</span>
               </div>
             </div>
@@ -225,7 +225,7 @@
               </div>
               <div class="mt-3 flex items-center justify-between gap-2">
                 <span class="text-sm font-bold text-neutral-900">{{
-                  formatPrice(c.p.price)
+                  formatMoney(c.p.price)
                 }}</span>
                 <button
                   type="button"
@@ -259,7 +259,8 @@
 <script lang="ts" setup>
 import type { PageSection } from "@/types/sections";
 import type { DemoProduct } from "@/data/demo-catalog";
-import { DEMO_PRODUCTS, formatPrice } from "@/data/demo-catalog";
+import { DEMO_PRODUCTS } from "@/data/demo-catalog";
+const { formatMoney } = useCurrency();
 
 const props = defineProps<{ section: PageSection }>();
 const { str, num, bool } = useSectionData(() => props.section);

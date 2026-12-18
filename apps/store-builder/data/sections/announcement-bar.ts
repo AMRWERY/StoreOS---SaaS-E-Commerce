@@ -9,7 +9,7 @@ const def: SectionDefinition = {
   defaults: {
     variant: 'solid',
     messages: [
-      { text: 'Free shipping on orders over $50', link_label: 'Shop now', url: '#' },
+      { text: 'Free shipping on orders over EGP 2,500', link_label: 'Shop now', url: '#' },
       { text: 'New arrivals just landed', link_label: 'Explore', url: '#' },
       { text: 'Use code WELCOME10 for 10% off', link_label: '', url: '' },
     ],

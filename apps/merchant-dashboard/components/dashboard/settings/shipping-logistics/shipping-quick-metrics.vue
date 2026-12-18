@@ -24,10 +24,11 @@
 </template>
 
 <script lang="ts" setup>
+const { formatMoney } = useCurrency();
 const { t } = useI18n();
 
 const metrics = computed(() => [
-  { label: t("dashboard.settings.shipping.avgCostShipment"), value: "$12.45" },
+  { label: t("dashboard.settings.shipping.avgCostShipment"), value: formatMoney(12.45) },
   {
     label: t("dashboard.settings.shipping.freeShipUtilization"),
     value: "34.2%",

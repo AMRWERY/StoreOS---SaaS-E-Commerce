@@ -58,8 +58,8 @@
           <div class="p-4">
             <p class="line-clamp-1 text-sm font-semibold text-neutral-900">{{ p.title }}</p>
             <p class="mt-1 flex items-baseline gap-2">
-              <span class="text-base font-bold" :style="{ color: accent }">{{ formatPrice(p.sale) }}</span>
-              <span class="text-xs text-neutral-400 line-through">{{ formatPrice(p.price) }}</span>
+              <span class="text-base font-bold" :style="{ color: accent }">{{ formatMoney(p.sale) }}</span>
+              <span class="text-xs text-neutral-400 line-through">{{ formatMoney(p.price) }}</span>
             </p>
             <button type="button" :class="btnClass" class="mt-3 w-full" @click="add(p.id)">{{ btnLabel(p.id) }}</button>
           </div>
@@ -74,8 +74,8 @@
           <div class="p-3">
             <p class="line-clamp-1 text-xs font-semibold text-neutral-900">{{ p.title }}</p>
             <p class="mt-0.5 flex items-baseline gap-1.5">
-              <span class="text-sm font-bold" :style="{ color: accent }">{{ formatPrice(p.sale) }}</span>
-              <span class="text-[11px] text-neutral-400 line-through">{{ formatPrice(p.price) }}</span>
+              <span class="text-sm font-bold" :style="{ color: accent }">{{ formatMoney(p.sale) }}</span>
+              <span class="text-[11px] text-neutral-400 line-through">{{ formatMoney(p.price) }}</span>
             </p>
             <button type="button" :class="btnClass" class="mt-2 w-full !py-1.5 text-xs" @click="add(p.id)">{{ btnLabel(p.id) }}</button>
           </div>
@@ -90,8 +90,8 @@
             <span class="rounded-full px-2 py-0.5 text-[10px] font-bold text-white" :style="{ backgroundColor: accent }">{{ badge }}</span>
             <p class="mt-1 truncate text-sm font-semibold text-neutral-900">{{ p.title }}</p>
             <p class="flex items-baseline gap-2">
-              <span class="text-sm font-bold" :style="{ color: accent }">{{ formatPrice(p.sale) }}</span>
-              <span class="text-xs text-neutral-400 line-through">{{ formatPrice(p.price) }}</span>
+              <span class="text-sm font-bold" :style="{ color: accent }">{{ formatMoney(p.sale) }}</span>
+              <span class="text-xs text-neutral-400 line-through">{{ formatMoney(p.price) }}</span>
             </p>
           </div>
           <button type="button" :class="btnClass" class="shrink-0" @click="add(p.id)">{{ btnLabel(p.id) }}</button>
@@ -103,7 +103,8 @@
 
 <script lang="ts" setup>
 import type { PageSection } from "@/types/sections";
-import { DEMO_PRODUCTS, formatPrice } from "@/data/demo-catalog";
+import { DEMO_PRODUCTS } from "@/data/demo-catalog";
+const { formatMoney } = useCurrency();
 
 const props = defineProps<{ section: PageSection }>();
 const { str, num } = useSectionData(() => props.section);
@@ -118,7 +119,7 @@ const btnClass = "rounded-xl bg-indigo-600 px-3 py-2 text-sm font-semibold text-
 const products = computed(() =>
   DEMO_PRODUCTS.slice(0, count.value).map((p) => ({
     ...p,
-    sale: Math.round(p.price * (1 - percent.value / 100) * 100) / 100,
+    sale: Math.round(p.price * (1 - percent.value / 100)),
   })),
 );
 

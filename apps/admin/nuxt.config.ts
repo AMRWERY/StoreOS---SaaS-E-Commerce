@@ -43,7 +43,7 @@ export default defineNuxtConfig({
       titleTemplate: '%s | StoreOS',
       title: 'Shop Online',
       meta: [
-        { name: 'description', content: 'Shop the latest collection. Free shipping on orders over $50. New arrivals every week.' },
+        { name: 'description', content: 'StoreOS platform operator console for managing merchants, plans and billing in Egyptian pounds (EGP).' },
         { property: 'og:site_name', content: 'StoreOS' },
         { property: 'og:type', content: 'merchantsite' },
         { property: 'og:image', content: '/og-default.jpg' },

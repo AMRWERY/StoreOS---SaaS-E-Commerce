@@ -74,6 +74,7 @@
 </template>
 
 <script lang="ts" setup>
+const { formatMoney } = useCurrency();
 interface SearchEntity {
   id: string
   group: 'orders' | 'products' | 'customers' | 'settings'
@@ -104,9 +105,9 @@ const entities = computed<SearchEntity[]>(() => [
   { id: 'o1', group: 'orders', label: 'ORD-8841', hint: 'Sara Mostafa', icon: 'ph:receipt-bold', to: '/dashboard/orders' },
   { id: 'o2', group: 'orders', label: 'ORD-8790', hint: 'Omar Hassan', icon: 'ph:receipt-bold', to: '/dashboard/orders' },
   { id: 'o3', group: 'orders', label: 'ORD-8702', hint: 'Nour Adel', icon: 'ph:receipt-bold', to: '/dashboard/orders' },
-  { id: 'p1', group: 'products', label: 'Linen Shirt', hint: '590 EGP', icon: 'ph:package-bold', to: '/dashboard/products' },
-  { id: 'p2', group: 'products', label: 'Leather Wallet', hint: '420 EGP', icon: 'ph:package-bold', to: '/dashboard/products' },
-  { id: 'p3', group: 'products', label: 'Wireless Earbuds', hint: '1,250 EGP', icon: 'ph:package-bold', to: '/dashboard/products' },
+  { id: 'p1', group: 'products', label: 'Linen Shirt', hint: formatMoney(590, { maximumFractionDigits: 0 }), icon: 'ph:package-bold', to: '/dashboard/products' },
+  { id: 'p2', group: 'products', label: 'Leather Wallet', hint: formatMoney(420, { maximumFractionDigits: 0 }), icon: 'ph:package-bold', to: '/dashboard/products' },
+  { id: 'p3', group: 'products', label: 'Wireless Earbuds', hint: formatMoney(1250, { maximumFractionDigits: 0 }), icon: 'ph:package-bold', to: '/dashboard/products' },
   { id: 'c1', group: 'customers', label: 'Sara Mostafa', hint: 'sara@example.com', icon: 'ph:user-bold', to: '/dashboard/customers' },
   { id: 'c2', group: 'customers', label: 'Karim Fathy', hint: 'karim@example.com', icon: 'ph:user-bold', to: '/dashboard/customers' },
   { id: 'c3', group: 'customers', label: 'Mona Samir', hint: 'mona@example.com', icon: 'ph:user-bold', to: '/dashboard/customers' },

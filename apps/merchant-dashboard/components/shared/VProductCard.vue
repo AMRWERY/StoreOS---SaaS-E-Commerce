@@ -22,7 +22,7 @@
         <div :class="[statusDot, 'w-2 h-2 rounded-full mt-1.5 shrink-0']"></div>
       </div>
 
-      <p class="text-xl font-bold mb-4 tracking-tight">${{ product.price }}</p>
+      <p class="text-xl font-bold mb-4 tracking-tight font-mono">{{ formatMoney(product.price) }}</p>
 
       <div class="flex items-center justify-between mt-auto">
         <span class="text-[9px] font-black text-tx-muted tracking-[0.2em]">{{ product.category }}</span>
@@ -35,6 +35,7 @@
 </template>
 
 <script lang="ts" setup>
+const { formatMoney } = useCurrency();
 import type { Product } from '@/types/VProductCard'
 
 const props = withDefaults(defineProps<{

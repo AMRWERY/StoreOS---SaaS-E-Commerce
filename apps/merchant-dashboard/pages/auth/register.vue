@@ -62,7 +62,7 @@
                   }}</span>
                 </div>
                 <p class="text-xs text-gray-300">
-                  Order #4429 by Sarah J. ($124.50)
+                  Order #4429 by Sarah J. ({{ formatMoney(124.5) }})
                 </p>
                 <div
                   class="mt-2 h-1 w-full bg-bg-elevated rounded-full overflow-hidden"
@@ -176,6 +176,7 @@
 </template>
 
 <script lang="ts" setup>
+const { formatMoney } = useCurrency();
 import type { Plan } from "@/types/auth";
 
 const { t } = useI18n();

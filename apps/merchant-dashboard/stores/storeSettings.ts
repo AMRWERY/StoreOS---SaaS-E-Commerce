@@ -14,7 +14,6 @@ export const useStoreSettingsStore = defineStore('storeSettings', () => {
     state: 'Shibuya-ku',
     zip: '150-0002',
     country: 'Japan',
-    currency: 'JPY (¥) - Japanese Yen',
     timezone: '(GMT+09:00) Tokyo',
     unitSystem: 'Metric',
     language: 'English (International)'

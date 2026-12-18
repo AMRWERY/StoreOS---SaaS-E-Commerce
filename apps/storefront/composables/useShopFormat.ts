@@ -1,13 +1,12 @@
-/** Money and number formatting for the storefront. Catalog prices are EGP; pass `currency` for another market. */
+/** Money and number formatting for the storefront. All prices are EGP. */
 export const useShopFormat = () => {
   const { locale } = useI18n()
-  const { formatMoney: money } = useCurrency('EGP')
+  const { formatMoney: money } = useCurrency()
 
   // Western digits in both locales: numbers are always shown in the mono font.
   const formatNumber = (n: number) => new Intl.NumberFormat('en-US').format(n)
-  const formatMoney = (n: number, currency = 'EGP') =>
-    // Whole pounds for EGP (existing storefront look); other currencies keep their ISO precision.
-    money(n, currency, currency === 'EGP' ? { minimumFractionDigits: 0, maximumFractionDigits: 0 } : {})
+  // Whole pounds: the storefront shows prices without piastres.
+  const formatMoney = (n: number) => money(n, { minimumFractionDigits: 0, maximumFractionDigits: 0 })
   const formatDate = (iso: string) =>
     new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(iso))
 

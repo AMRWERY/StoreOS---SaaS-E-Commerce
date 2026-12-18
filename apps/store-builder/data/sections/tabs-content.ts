@@ -12,7 +12,7 @@ const def: SectionDefinition = {
     defaultTab: 1,
     items: [
       { title: 'Description', content: 'Crafted with care from premium materials.\n\nDesigned to last and easy to love every day.' },
-      { title: 'Shipping', content: 'Orders ship within 24 hours.\n\nFree delivery on orders over $50.' },
+      { title: 'Shipping', content: 'Orders ship within 24 hours.\n\nFree delivery on orders over EGP 2,500.' },
       { title: 'Returns', content: 'Not happy? Return it within 30 days for a full refund.' },
     ],
   },

@@ -1,5 +1,5 @@
 /**
- * Demo catalog used by commerce blocks (product page, collection, cart, search …)
+ * Demo catalog (prices in EGP) used by commerce blocks (product page, collection, cart, search …)
  * until the builder is wired to a real backend.
  */
 
@@ -53,14 +53,14 @@ const LOREM =
   'Thoughtfully designed and built to last. Crafted from premium materials with attention to every detail, so it looks great and feels even better in everyday use.'
 
 export const DEMO_PRODUCTS: DemoProduct[] = [
-  { id: 'p1', handle: 'aero-wireless-headphones', title: 'Aero Wireless Headphones', category: 'Electronics', price: 129, compareAt: 169, image: '/img/product-01.png', images: ['/img/product-01.png', '/img/product-02.png', '/img/product-03.png', '/img/product-04.png'], rating: 4.8, reviews: 214, badge: 'Best seller', description: LOREM, colors: ['#111827', '#e5e7eb', '#6366f1'], sizes: [], inStock: true },
-  { id: 'p2', handle: 'nova-smart-watch', title: 'Nova Smart Watch', category: 'Electronics', price: 199, image: '/img/product-02.png', images: ['/img/product-02.png', '/img/product-01.png', '/img/product-05.png'], rating: 4.6, reviews: 98, badge: 'New', description: LOREM, colors: ['#111827', '#f59e0b'], sizes: ['S', 'M', 'L'], inStock: true },
-  { id: 'p3', handle: 'trail-running-shoes', title: 'Trail Running Shoes', category: 'Sports', price: 89, compareAt: 120, image: '/img/product-03.png', images: ['/img/product-03.png', '/img/product-04.png'], rating: 4.5, reviews: 156, badge: '-26%', description: LOREM, colors: ['#ef4444', '#111827', '#10b981'], sizes: ['40', '41', '42', '43', '44'], inStock: true },
-  { id: 'p4', handle: 'minimal-leather-backpack', title: 'Minimal Leather Backpack', category: 'Accessories', price: 149, image: '/img/product-04.png', images: ['/img/product-04.png', '/img/product-06.png'], rating: 4.9, reviews: 71, description: LOREM, colors: ['#78350f', '#111827'], sizes: [], inStock: true },
-  { id: 'p5', handle: 'ceramic-pour-over-set', title: 'Ceramic Pour-Over Set', category: 'Home & Living', price: 54, image: '/img/product-05.png', images: ['/img/product-05.png', '/img/product-07.png'], rating: 4.7, reviews: 43, description: LOREM, colors: ['#f5f5f4', '#1f2937'], sizes: [], inStock: true },
-  { id: 'p6', handle: 'linen-lounge-chair', title: 'Linen Lounge Chair', category: 'Home & Living', price: 320, compareAt: 389, image: '/img/product-06.png', images: ['/img/product-06.png', '/img/product-08.png'], rating: 4.4, reviews: 27, badge: 'Low stock', description: LOREM, colors: ['#d6d3d1', '#78716c'], sizes: [], inStock: true },
-  { id: 'p7', handle: 'studio-yoga-mat', title: 'Studio Yoga Mat', category: 'Sports', price: 39, image: '/img/product-07.png', images: ['/img/product-07.png', '/img/product-09.png'], rating: 4.3, reviews: 312, description: LOREM, colors: ['#8b5cf6', '#14b8a6'], sizes: [], inStock: true },
-  { id: 'p8', handle: 'classic-sunglasses', title: 'Classic Sunglasses', category: 'Accessories', price: 74, compareAt: 95, image: '/img/product-08.png', images: ['/img/product-08.png', '/img/product-09.png'], rating: 4.6, reviews: 88, badge: 'Sale', description: LOREM, colors: ['#111827', '#92400e'], sizes: [], inStock: false },
+  { id: 'p1', handle: 'aero-wireless-headphones', title: 'Aero Wireless Headphones', category: 'Electronics', price: 6450, compareAt: 8450, image: '/img/product-01.png', images: ['/img/product-01.png', '/img/product-02.png', '/img/product-03.png', '/img/product-04.png'], rating: 4.8, reviews: 214, badge: 'Best seller', description: LOREM, colors: ['#111827', '#e5e7eb', '#6366f1'], sizes: [], inStock: true },
+  { id: 'p2', handle: 'nova-smart-watch', title: 'Nova Smart Watch', category: 'Electronics', price: 9950, image: '/img/product-02.png', images: ['/img/product-02.png', '/img/product-01.png', '/img/product-05.png'], rating: 4.6, reviews: 98, badge: 'New', description: LOREM, colors: ['#111827', '#f59e0b'], sizes: ['S', 'M', 'L'], inStock: true },
+  { id: 'p3', handle: 'trail-running-shoes', title: 'Trail Running Shoes', category: 'Sports', price: 4450, compareAt: 6000, image: '/img/product-03.png', images: ['/img/product-03.png', '/img/product-04.png'], rating: 4.5, reviews: 156, badge: '-26%', description: LOREM, colors: ['#ef4444', '#111827', '#10b981'], sizes: ['40', '41', '42', '43', '44'], inStock: true },
+  { id: 'p4', handle: 'minimal-leather-backpack', title: 'Minimal Leather Backpack', category: 'Accessories', price: 7450, image: '/img/product-04.png', images: ['/img/product-04.png', '/img/product-06.png'], rating: 4.9, reviews: 71, description: LOREM, colors: ['#78350f', '#111827'], sizes: [], inStock: true },
+  { id: 'p5', handle: 'ceramic-pour-over-set', title: 'Ceramic Pour-Over Set', category: 'Home & Living', price: 2700, image: '/img/product-05.png', images: ['/img/product-05.png', '/img/product-07.png'], rating: 4.7, reviews: 43, description: LOREM, colors: ['#f5f5f4', '#1f2937'], sizes: [], inStock: true },
+  { id: 'p6', handle: 'linen-lounge-chair', title: 'Linen Lounge Chair', category: 'Home & Living', price: 16000, compareAt: 19450, image: '/img/product-06.png', images: ['/img/product-06.png', '/img/product-08.png'], rating: 4.4, reviews: 27, badge: 'Low stock', description: LOREM, colors: ['#d6d3d1', '#78716c'], sizes: [], inStock: true },
+  { id: 'p7', handle: 'studio-yoga-mat', title: 'Studio Yoga Mat', category: 'Sports', price: 1950, image: '/img/product-07.png', images: ['/img/product-07.png', '/img/product-09.png'], rating: 4.3, reviews: 312, description: LOREM, colors: ['#8b5cf6', '#14b8a6'], sizes: [], inStock: true },
+  { id: 'p8', handle: 'classic-sunglasses', title: 'Classic Sunglasses', category: 'Accessories', price: 3700, compareAt: 4750, image: '/img/product-08.png', images: ['/img/product-08.png', '/img/product-09.png'], rating: 4.6, reviews: 88, badge: 'Sale', description: LOREM, colors: ['#111827', '#92400e'], sizes: [], inStock: false },
 ]
 
 export const DEMO_CATEGORIES: DemoCategory[] = [
@@ -82,5 +82,3 @@ export const DEMO_POSTS: DemoPost[] = [
   { id: 'b3', title: 'The care guide: make your favourites last', excerpt: 'Simple maintenance tips to keep your purchases looking new.', image: '/img/collection-04.png', date: '2026-09-05', author: 'Editorial team', category: 'Guides' },
 ]
 
-export const formatPrice = (value: number, currency = '$') =>
-  `${currency}${value.toLocaleString('en-US', { minimumFractionDigits: value % 1 ? 2 : 0, maximumFractionDigits: 2 })}`

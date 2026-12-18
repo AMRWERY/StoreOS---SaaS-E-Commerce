@@ -40,9 +40,9 @@
         </div>
 
         <div class="mt-4 flex flex-wrap items-baseline gap-3">
-          <span class="text-3xl font-bold text-neutral-900">{{ formatPrice(product.price) }}</span>
+          <span class="text-3xl font-bold text-neutral-900">{{ formatMoney(product.price) }}</span>
           <template v-if="bool('showCompareAt') && product.compareAt">
-            <span class="text-base text-neutral-400 line-through">{{ formatPrice(product.compareAt) }}</span>
+            <span class="text-base text-neutral-400 line-through">{{ formatMoney(product.compareAt) }}</span>
             <span class="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-600">
               -{{ savings }}%
             </span>
@@ -138,7 +138,8 @@
 
 <script lang="ts" setup>
 import type { PageSection } from "@/types/sections";
-import { DEMO_PRODUCTS, formatPrice } from "@/data/demo-catalog";
+import { DEMO_PRODUCTS } from "@/data/demo-catalog";
+const { formatMoney } = useCurrency();
 
 const props = defineProps<{ section: PageSection }>();
 const { str, bool, list } = useSectionData(() => props.section);

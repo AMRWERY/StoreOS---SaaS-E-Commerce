@@ -45,7 +45,7 @@
           class="flex justify-between text-[9px] font-black text-tx-muted tracking-widest"
         >
           <span>Fee: 0.00%</span>
-          <span>Limit: $5,000.00</span>
+          <span>Limit: {{ formatMoney(5000) }}</span>
         </div>
       </section>
 
@@ -55,6 +55,7 @@
 </template>
 
 <script lang="ts" setup>
+const { formatMoney } = useCurrency();
 const { t } = useI18n();
 
 const codActive = ref(true);

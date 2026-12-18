@@ -26,7 +26,7 @@
             :tone="tones.plan(p.plan)"
           />
           <span class="font-mono text-xs text-tx-secondary"
-            >{{ t("platform.common.egp") }} {{ num(p.priceEgp)
+            >{{ money(p.priceEgp)
             }}{{ t("platform.plans.perMonth") }}</span
           >
         </div>
@@ -126,7 +126,7 @@ import type { PlanEntitlement } from "@/types/platform";
 definePageMeta({ layout: "platform" });
 
 const { t } = useI18n();
-const { num } = usePlatformFormat();
+const { num, money } = usePlatformFormat();
 const tones = usePlatformTones();
 
 useSeoMeta({ title: t("platform.plans.title"), robots: "noindex, nofollow" });

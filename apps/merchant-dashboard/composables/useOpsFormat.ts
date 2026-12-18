@@ -1,5 +1,6 @@
-/** Shared formatters for the operations screens (mock data is in EGP). */
+/** Shared formatters for the operations screens (everything is EGP). */
 export const useOpsFormat = () => {
-  const money = (n: number) => `${n.toLocaleString('en-US')} EGP`
+  const { formatMoney } = useCurrency()
+  const money = (n: number) => formatMoney(n, { minimumFractionDigits: 0, maximumFractionDigits: 2 })
   return { money }
 }

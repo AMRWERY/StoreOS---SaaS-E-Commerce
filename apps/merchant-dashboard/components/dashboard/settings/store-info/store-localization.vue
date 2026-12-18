@@ -13,12 +13,14 @@
       </div>
       <div class="lg:col-span-8 space-y-8">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <LazyVSelectInput
-            v-model="modelValue.currency"
-            :label="t('dashboard.settings.storeInfo.currency')"
-            :options="currencyOptions"
-            selectClass="!bg-bg-primary !border-border-subtle !rounded-lg !px-5 !py-3.5 !text-sm hover:!border-border-default focus:!border-orange-500/50"
-          />
+          <div>
+            <label class="block text-xs font-medium text-tx-secondary mb-2">
+              {{ t('dashboard.settings.storeInfo.currency') }}
+            </label>
+            <div class="bg-bg-primary border border-border-subtle rounded-lg px-5 py-3.5 text-sm font-mono text-tx-primary">
+              {{ currency }}
+            </div>
+          </div>
 
           <LazyVSelectInput
             v-model="modelValue.timezone"
@@ -82,13 +84,8 @@
 </template>
 
 <script lang="ts" setup>
-const { t, locale } = useI18n();
-
-// All Arab currencies, named in the active locale (e.g. "KWD - Kuwaiti Dinar" / "KWD - دينار كويتي").
-const currencyOptions = computed(() => {
-  const names = new Intl.DisplayNames(locale.value, { type: "currency" });
-  return ARAB_CURRENCY_CODES.map((code) => `${code} - ${names.of(code)}`);
-});
+const { t } = useI18n();
+const { currency } = useCurrency();
 
 defineProps<{
   modelValue: any;

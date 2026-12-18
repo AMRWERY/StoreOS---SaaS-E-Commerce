@@ -157,7 +157,7 @@
             data-href="/order-confirmed"
             className="w-full rounded-2xl bg-indigo-600 py-4 text-sm font-bold text-white shadow-md hover:bg-indigo-700"
           >
-            Place order — $275.00
+            Place order — {{ formatMoney(14000, { maximumFractionDigits: 0 }) }}
           </LazyVButton>
           <p class="text-center text-[10px] text-neutral-400">
             <Icon name="ph:lock-bold" class="me-0.5 text-[11px]" />
@@ -196,7 +196,7 @@
                   <p class="text-[10px] text-neutral-400">{{ item.variant }}</p>
                 </div>
                 <p class="shrink-0 text-xs font-bold text-neutral-900">
-                  {{ item.price }}
+                  {{ formatMoney(item.price, { maximumFractionDigits: 0 }) }}
                 </p>
               </div>
             </div>
@@ -206,21 +206,21 @@
             >
               <div class="flex justify-between text-neutral-600">
                 <span>Subtotal</span>
-                <span class="font-medium text-neutral-900">$240.00</span>
+                <span class="font-medium text-neutral-900">{{ formatMoney(12000, { maximumFractionDigits: 0 }) }}</span>
               </div>
               <div class="flex justify-between text-neutral-600">
                 <span>Shipping</span>
-                <span class="font-medium text-neutral-900">$10.00</span>
+                <span class="font-medium text-neutral-900">{{ formatMoney(500, { maximumFractionDigits: 0 }) }}</span>
               </div>
               <div class="flex justify-between text-neutral-600">
                 <span>Taxes (10%)</span>
-                <span class="font-medium text-neutral-900">$25.00</span>
+                <span class="font-medium text-neutral-900">{{ formatMoney(1500, { maximumFractionDigits: 0 }) }}</span>
               </div>
               <div
                 class="flex justify-between border-t border-neutral-200 pt-2"
               >
                 <span class="text-sm font-bold text-neutral-900">Total</span>
-                <span class="text-sm font-bold text-indigo-600">$275.00</span>
+                <span class="text-sm font-bold text-indigo-600">{{ formatMoney(14000, { maximumFractionDigits: 0 }) }}</span>
               </div>
             </div>
           </div>
@@ -241,6 +241,7 @@
 <script lang="ts" setup>
 const { t } = useI18n();
 const store = useBuilderStore();
+const { formatMoney } = useCurrency();
 
 const MOCK_ITEMS = [
   {
@@ -248,21 +249,21 @@ const MOCK_ITEMS = [
     name: "Modern Smart Speaker",
     variant: "White · 1×",
     qty: 1,
-    price: "$99.00",
+    price: 4950,
   },
   {
     img: "/img/category-02.png",
     name: "Casual Running Shoes",
     variant: "Size 42 · 1×",
     qty: 1,
-    price: "$80.00",
+    price: 4000,
   },
   {
     img: "/img/category-03.png",
     name: "Minimalist Lamp",
     variant: "Black · 1×",
     qty: 1,
-    price: "$61.00",
+    price: 3050,
   },
 ];
 </script>

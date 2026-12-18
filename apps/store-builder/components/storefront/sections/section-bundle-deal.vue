@@ -26,13 +26,13 @@
             />
             <img :src="p.image" :alt="p.title" class="aspect-square w-full rounded-lg object-cover" />
             <p class="mt-2 line-clamp-1 text-sm font-semibold text-neutral-900">{{ p.title }}</p>
-            <p class="text-sm text-neutral-500">{{ formatPrice(p.price) }}</p>
+            <p class="text-sm text-neutral-500">{{ formatMoney(p.price) }}</p>
           </label>
         </template>
         <div class="w-full rounded-xl bg-neutral-50 p-4 md:ms-auto md:w-56">
           <p class="text-xs text-neutral-500">{{ str("total_label") }}</p>
-          <p class="text-2xl font-bold text-neutral-900">{{ formatPrice(total) }}</p>
-          <p v-if="savings > 0" class="text-xs font-semibold text-green-600">{{ str("save_label") }} {{ formatPrice(savings) }}</p>
+          <p class="text-2xl font-bold text-neutral-900">{{ formatMoney(total) }}</p>
+          <p v-if="savings > 0" class="text-xs font-semibold text-green-600">{{ str("save_label") }} {{ formatMoney(savings) }}</p>
           <button type="button" :disabled="!selected.size" :class="btnClass" class="mt-3 w-full" @click="addBundle">
             {{ addLabel }}
           </button>
@@ -50,13 +50,13 @@
           <input type="checkbox" class="size-4 accent-indigo-600" :checked="selected.has(p.id)" @change="toggle(p.id)" />
           <img :src="p.image" :alt="p.title" class="size-14 rounded-lg object-cover" />
           <span class="flex-1 text-sm font-semibold text-neutral-900">{{ p.title }}</span>
-          <span class="text-sm text-neutral-600">{{ formatPrice(p.price) }}</span>
+          <span class="text-sm text-neutral-600">{{ formatMoney(p.price) }}</span>
         </label>
         <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
           <p class="text-sm text-neutral-500">
             {{ str("total_label") }}:
-            <span class="text-lg font-bold text-neutral-900">{{ formatPrice(total) }}</span>
-            <span v-if="savings > 0" class="ms-2 text-xs font-semibold text-green-600">{{ str("save_label") }} {{ formatPrice(savings) }}</span>
+            <span class="text-lg font-bold text-neutral-900">{{ formatMoney(total) }}</span>
+            <span v-if="savings > 0" class="ms-2 text-xs font-semibold text-green-600">{{ str("save_label") }} {{ formatMoney(savings) }}</span>
           </p>
           <button type="button" :disabled="!selected.size" :class="btnClass" @click="addBundle">{{ addLabel }}</button>
         </div>
@@ -80,8 +80,8 @@
         </div>
         <div class="text-center md:text-end">
           <p class="text-xs text-neutral-500">{{ str("total_label") }}</p>
-          <p class="text-2xl font-bold text-neutral-900">{{ formatPrice(total) }}</p>
-          <p v-if="savings > 0" class="text-xs font-semibold text-green-600">{{ str("save_label") }} {{ formatPrice(savings) }}</p>
+          <p class="text-2xl font-bold text-neutral-900">{{ formatMoney(total) }}</p>
+          <p v-if="savings > 0" class="text-xs font-semibold text-green-600">{{ str("save_label") }} {{ formatMoney(savings) }}</p>
         </div>
         <button type="button" :disabled="!selected.size" :class="btnClass" @click="addBundle">{{ addLabel }}</button>
       </div>
@@ -91,7 +91,8 @@
 
 <script lang="ts" setup>
 import type { PageSection } from "@/types/sections";
-import { DEMO_PRODUCTS, formatPrice } from "@/data/demo-catalog";
+import { DEMO_PRODUCTS } from "@/data/demo-catalog";
+const { formatMoney } = useCurrency();
 
 const props = defineProps<{ section: PageSection }>();
 const { str, num } = useSectionData(() => props.section);

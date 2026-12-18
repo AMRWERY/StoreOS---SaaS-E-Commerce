@@ -215,6 +215,8 @@
 <script lang="ts" setup>
 // Templates do not get Nuxt auto-imports on the client, so import it explicitly.
 import { wordReveal } from "#imports";
+const { formatMoney } = useCurrency();
+const money = (amount: number): string => formatMoney(amount, { maximumFractionDigits: 0 });
 const stats = [
   { value: '3.4x', label: 'Avg. email ROI', icon: 'ph:chart-line-up-bold', trend: 'vs. industry avg' },
   { value: '42%', label: 'Cart recovery rate', icon: 'ph:shopping-cart-bold', trend: 'Abandoned cart flows' },
@@ -223,15 +225,15 @@ const stats = [
 ]
 
 const emailFlows = [
-  { icon: 'ph:shopping-cart-bold', name: 'Abandoned Cart Recovery', desc: '1h, 6h, 24h sequence', metric: '+$4,200/mo', metricColor: 'text-success', bg: 'bg-brand/10', color: 'text-brand' },
-  { icon: 'ph:gift-bold', name: 'Post-purchase Upsell', desc: 'Triggered after order confirmed', metric: '+$1,800/mo', metricColor: 'text-success', bg: 'bg-purple-500/10', color: 'text-purple-400' },
-  { icon: 'ph:clock-clockwise-bold', name: 'Win-back Campaign', desc: 'For customers inactive 60+ days', metric: '+$940/mo', metricColor: 'text-success', bg: 'bg-orange-500/10', color: 'text-orange-400' },
+  { icon: 'ph:shopping-cart-bold', name: 'Abandoned Cart Recovery', desc: '1h, 6h, 24h sequence', metric: `+${money(210000)}/mo`, metricColor: 'text-success', bg: 'bg-brand/10', color: 'text-brand' },
+  { icon: 'ph:gift-bold', name: 'Post-purchase Upsell', desc: 'Triggered after order confirmed', metric: `+${money(90000)}/mo`, metricColor: 'text-success', bg: 'bg-purple-500/10', color: 'text-purple-400' },
+  { icon: 'ph:clock-clockwise-bold', name: 'Win-back Campaign', desc: 'For customers inactive 60+ days', metric: `+${money(47000)}/mo`, metricColor: 'text-success', bg: 'bg-orange-500/10', color: 'text-orange-400' },
 ]
 
 const campaignKpis = [
   { value: '46.2%', label: 'OPEN RATE', color: 'text-brand' },
   { value: '12.8%', label: 'CLICK RATE', color: 'text-purple-400' },
-  { value: '$8,340', label: 'ATTRIBUTED REV', color: 'text-success' },
+  { value: money(417000), label: 'ATTRIBUTED REV', color: 'text-success' },
   { value: '312', label: 'CONVERSIONS', color: 'text-info' },
 ]
 

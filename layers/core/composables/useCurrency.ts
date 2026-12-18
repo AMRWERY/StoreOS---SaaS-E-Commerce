@@ -1,28 +1,19 @@
-import { ARAB_CURRENCY_CODES } from '../utils/currencies'
+import { BASE_CURRENCY } from '../utils/currencies'
 
 /**
- * Locale-aware money formatting for all Arab currencies, built on vue-i18n `n()`.
- * Named formats live in `i18n/i18n.config.ts`; any other ISO code falls back to an inline currency format.
+ * EGP money formatting built on vue-i18n `n()` (https://vue-i18n.intlify.dev/guide/essentials/number.html).
+ * The named `EGP` number format lives in `i18n/i18n.config.ts`; per-call `options` override it.
  */
-export const useCurrency = (defaultCurrency = 'EGP') => {
+export const useCurrency = () => {
   const { n } = useI18n()
 
-  const isKnown = (code: string) => (ARAB_CURRENCY_CODES as string[]).includes(code)
+  /** 1234.5 → "EGP 1,234.50" (en) / "1,234.50 ج.م.‏" (ar). Pass `{ maximumFractionDigits: 0 }` for whole pounds. */
+  const formatMoney = (amount: number, options: Intl.NumberFormatOptions = {}) =>
+    n(amount, { key: BASE_CURRENCY, ...options })
 
-  /** 1234.5 + 'KWD' → "KWD 1,234.500" (en) / "1,234.500 د.ك." (ar) */
-  const formatMoney = (amount: number, currency: string = defaultCurrency, options: Intl.NumberFormatOptions = {}) => {
-    const code = currency.toUpperCase()
-    return isKnown(code)
-      ? n(amount, { key: code, ...options })
-      : n(amount, { style: 'currency', currency: code, numberingSystem: 'latn', ...options })
-  }
+  /** Compact money: EGP 1.2M — for stat cards and dense tables. */
+  const formatMoneyCompact = (amount: number) =>
+    formatMoney(amount, { notation: 'compact', maximumFractionDigits: 1 })
 
-  /** Compact money: 1.2M EGP — for stat cards and dense tables. */
-  const formatMoneyCompact = (amount: number, currency: string = defaultCurrency) =>
-    formatMoney(amount, currency, { notation: 'compact', maximumFractionDigits: 1 })
-
-  /** Converts from the base (EGP) amount using a units-per-EGP rate. */
-  const convert = (amountEgp: number, rate: number) => amountEgp * rate
-
-  return { formatMoney, formatMoneyCompact, convert }
+  return { formatMoney, formatMoneyCompact, currency: BASE_CURRENCY }
 }

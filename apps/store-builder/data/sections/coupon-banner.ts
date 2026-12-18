@@ -12,7 +12,7 @@ const def: SectionDefinition = {
     code: 'WELCOME10',
     copy_label: 'Copy',
     copied_label: 'Copied!',
-    conditions: 'Valid on orders over $50. One use per customer.',
+    conditions: 'Valid on orders over EGP 2,500. One use per customer.',
     style: 'ticket',
     bg_color: '#eef2ff',
     text_color: '#312e81',

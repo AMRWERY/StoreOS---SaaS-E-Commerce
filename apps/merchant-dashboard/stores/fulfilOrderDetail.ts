@@ -36,7 +36,7 @@ export const useFulfilOrderDetailStore = defineStore('fulfilOrderDetail', () => 
       type: 'refund',
       actor: 'You',
       at: '2026-11-12 12:00',
-      note: payload.total.toFixed(2),
+      amount: payload.total,
     })
   }
 

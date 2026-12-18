@@ -196,8 +196,8 @@
                       </LazyVButton>
                     </div>
                     <span
-                      class="text-sm font-bold text-brand min-w-[60px] text-end"
-                      >${{ (item.price * item.qty).toFixed(2) }}</span
+                      class="text-sm font-bold text-brand min-w-[60px] text-end font-mono"
+                      >{{ formatMoney(item.price * item.qty) }}</span
                     >
                     <LazyVButton
                       variant="none"
@@ -279,15 +279,15 @@
             <div class="space-y-4 relative z-10 px-1">
               <div class="flex justify-between text-xs font-bold text-tx-muted">
                 <span>{{ t("dashboard.orders.subtotal") }}</span>
-                <span class="text-tx-primary">$0.00</span>
+                <span class="text-tx-primary font-mono">{{ formatMoney(0) }}</span>
               </div>
               <div class="flex justify-between text-xs font-bold text-tx-muted">
                 <span>{{ t("dashboard.orders.shipping") }}</span>
-                <span class="text-tx-primary">$0.00</span>
+                <span class="text-tx-primary font-mono">{{ formatMoney(0) }}</span>
               </div>
               <div class="flex justify-between text-xs font-bold text-tx-muted">
                 <span>{{ t("dashboard.orders.discount") }}</span>
-                <span class="text-danger">-$0.00</span>
+                <span class="text-danger font-mono">-{{ formatMoney(0) }}</span>
               </div>
               <div
                 class="flex justify-between items-center pt-4 border-t border-border-subtle"
@@ -296,7 +296,7 @@
                   class="text-sm font-black text-tx-primary tracking-widest"
                   >{{ t("dashboard.orders.total") }}</span
                 >
-                <span class="text-2xl font-bold text-brand">$0.00</span>
+                <span class="text-2xl font-bold text-brand font-mono">{{ formatMoney(0) }}</span>
               </div>
             </div>
           </section>
@@ -330,6 +330,7 @@
 </template>
 
 <script lang="ts" setup>
+const { formatMoney } = useCurrency();
 const { t } = useI18n();
 const localePath = useLocalePath();
 const route = useRoute();

@@ -21,12 +21,12 @@
 
       <template #cell(value)="{ item }">
         <span class="text-sm font-bold text-tx-secondary">{{
-          item.value
+          typeof item.value === 'number' ? formatMoney(item.value, { maximumFractionDigits: 0 }) : item.value
         }}</span>
       </template>
 
       <template #cell(minOrder)="{ item }">
-        <span class="text-xs text-tx-muted font-bold">{{ item.minOrder }}</span>
+        <span class="text-xs text-tx-muted font-bold">{{ item.minOrder === null ? '-' : formatMoney(item.minOrder, { maximumFractionDigits: 0 }) }}</span>
       </template>
 
       <template #cell(usage)="{ item }">
@@ -48,6 +48,7 @@
 </template>
 
 <script lang="ts" setup>
+const { formatMoney } = useCurrency();
 import type { Coupon } from "@/types/coupons";
 
 defineProps<{

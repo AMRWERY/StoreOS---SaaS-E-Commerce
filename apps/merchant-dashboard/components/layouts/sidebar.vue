@@ -756,11 +756,6 @@ const navItems = computed(() => [
         feature: "settings",
       },
       {
-        name: t("nav.markets"),
-        to: "/dashboard/settings/markets",
-        feature: "settings",
-      },
-      {
         name: t("nav.billingAndPlan"),
         to: "/dashboard/settings/billing-and-plan",
         feature: undefined,

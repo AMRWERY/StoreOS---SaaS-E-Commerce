@@ -22,9 +22,9 @@
               {{ p.rating }}
             </div>
             <div class="mt-2 flex items-baseline gap-2">
-              <span class="text-sm font-bold text-neutral-900">{{ formatPrice(p.price) }}</span>
+              <span class="text-sm font-bold text-neutral-900">{{ formatMoney(p.price) }}</span>
               <span v-if="p.compareAt" class="text-xs text-neutral-400 line-through">
-                {{ formatPrice(p.compareAt) }}
+                {{ formatMoney(p.compareAt) }}
               </span>
             </div>
             <button
@@ -46,7 +46,8 @@
 
 <script lang="ts" setup>
 import type { PageSection } from "@/types/sections";
-import { DEMO_PRODUCTS, formatPrice } from "@/data/demo-catalog";
+import { DEMO_PRODUCTS } from "@/data/demo-catalog";
+const { formatMoney } = useCurrency();
 
 const props = defineProps<{ section: PageSection }>();
 const { str, num, bool } = useSectionData(() => props.section);

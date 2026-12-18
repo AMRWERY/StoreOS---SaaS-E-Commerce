@@ -1,13 +1,14 @@
 export interface KPI {
   label: string;
-  value: string;
+  value: string | number;
+  isMoney?: boolean;
   trend: string;
   up: boolean;
 }
 
 export interface CategoryRevenue {
   name: string;
-  amount: string;
+  amount: number;
   percentage: number;
 }
 
@@ -24,12 +25,12 @@ export interface Product {
   name: string;
   category: string;
   sales: number;
-  revenue: string;
+  revenue: number;
 }
 
 export interface Customer {
   name: string;
   type: string;
   orders: number;
-  spent: string;
+  spent: number;
 }

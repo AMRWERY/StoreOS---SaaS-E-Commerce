@@ -5,7 +5,7 @@ export interface Order {
     initials: string
     avatarBg: string
     itemsCount: number
-    total: string
+    total: number
     paymentStatus: string
     orderStatus: string
     time: string

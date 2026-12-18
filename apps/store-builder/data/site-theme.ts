@@ -35,7 +35,7 @@ export interface Announcement {
 
 export const DEFAULT_ANNOUNCEMENT: Announcement = {
   enabled: false,
-  text: 'Free shipping on orders over $50',
+  text: 'Free shipping on orders over EGP 2,500',
   bg: '#4f46e5',
   color: '#ffffff',
 }

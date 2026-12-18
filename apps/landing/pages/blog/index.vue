@@ -95,7 +95,7 @@ const posts = [
   { title: 'The MENA payment landscape in 2026', category: 'Strategy', author: 'Adam Karim', readTime: '7 min', excerpt: 'A breakdown of payment preferences, conversion rates, and gateway choices across Egypt, KSA, and UAE.', icon: 'ph:credit-card-bold', color: '#10b981', tag: 'Strategy' },
   { title: 'Building a zero-downtime deployment pipeline', category: 'Engineering', author: 'Lena Volkov', readTime: '10 min', excerpt: 'How the StoreOS platform achieves 99.9% uptime with blue-green deployments.', icon: 'ph:cloud-bold', color: '#3b82f6', tag: 'Engineering' },
   { title: 'Reducing cart abandonment by 40%: a case study', category: 'Strategy', author: 'Youssef Ali', readTime: '6 min', excerpt: 'The exact changes one merchant made to their checkout flow that recovered thousands in revenue.', icon: 'ph:shopping-cart-bold', color: '#ef4444', tag: 'Strategy' },
-  { title: 'Multi-currency pricing: what merchants get wrong', category: 'Operations', author: 'Sara Nour', readTime: '5 min', excerpt: 'Common mistakes in currency conversion and how to price your products correctly across markets.', icon: 'ph:currency-dollar-bold', color: '#8b5cf6', tag: 'Operations' },
+  { title: 'Pricing your products: what merchants get wrong', category: 'Operations', author: 'Sara Nour', readTime: '5 min', excerpt: 'Common pricing mistakes and how to price your products correctly in Egyptian pounds.', icon: 'ph:money-bold', color: '#8b5cf6', tag: 'Operations' },
 ]
 
 const filteredPosts = computed(() =>

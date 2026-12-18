@@ -5,7 +5,7 @@
         v-for="kpi in kpis"
         :key="kpi.label"
         :label="kpi.label"
-        :value="kpi.value"
+        :value="kpi.isMoney ? formatMoney(Number(kpi.value), { maximumFractionDigits: 0 }) : kpi.value"
         :icon-name="kpi.up ? 'ph:trend-up-bold' : 'ph:trend-down-bold'"
         :icon-color="kpi.up ? 'text-success' : 'text-danger'"
         :trend="kpi.trend"
@@ -17,6 +17,7 @@
 </template>
 
 <script lang="ts" setup>
+const { formatMoney } = useCurrency();
 import type { KPI } from "@/types/analytics";
 
 defineProps<{

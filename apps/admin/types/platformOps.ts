@@ -54,7 +54,7 @@ export interface PlatformGeneralConfig {
   name: string
   supportEmail: string
   locale: 'en' | 'ar'
-  currency: 'EGP' | 'SAR' | 'AED' | 'USD'
+  currency: 'EGP'
   trialDays: number
 }
 

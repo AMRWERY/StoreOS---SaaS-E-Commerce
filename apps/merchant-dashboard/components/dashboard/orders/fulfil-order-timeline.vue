@@ -25,11 +25,11 @@
             {{ ev.actor === 'system' ? t('dashboard.ops.orderTimeline.system') : ev.actor }}
           </p>
           <p
-            v-if="ev.note"
+            v-if="ev.note || ev.amount !== undefined"
             class="text-xs text-tx-secondary mt-1.5 bg-bg-elevated border border-border-subtle rounded-md px-2.5 py-1.5"
             :class="{ 'font-mono': ev.type === 'refund' || ev.type === 'paid' }"
           >
-            {{ ev.note }}
+            {{ ev.amount !== undefined ? formatMoney(ev.amount) : ev.note }}
           </p>
         </div>
       </li>
@@ -44,6 +44,7 @@
 </template>
 
 <script lang="ts" setup>
+const { formatMoney } = useCurrency();
 import type { OrderEvent, OrderEventType } from '@/types/fulfillment'
 
 defineProps<{ events: OrderEvent[] }>()

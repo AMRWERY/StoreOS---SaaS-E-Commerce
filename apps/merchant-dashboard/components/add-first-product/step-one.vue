@@ -45,12 +45,12 @@
               v-model="price"
               label="Price"
               placeholder="0.00"
-              inputClass="bg-bg-elevated border-border-default rounded-md ps-9 pe-3 py-2 focus:border-brand transition-colors placeholder:text-tx-muted"
+              inputClass="bg-bg-elevated border-border-default rounded-md ps-12 pe-3 py-2 focus:border-brand transition-colors placeholder:text-tx-muted"
             >
               <template #prefix>
                 <span
                   class="absolute start-3 top-1/2 -translate-y-1/2 text-tx-muted text-sm"
-                  >$</span
+                  >EGP</span
                 >
               </template>
             </LazyVInput>

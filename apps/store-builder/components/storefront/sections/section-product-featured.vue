@@ -108,7 +108,8 @@
 <script lang="ts" setup>
 import type { PageSection } from "@/types/sections";
 import type { DemoProduct } from "@/data/demo-catalog";
-import { DEMO_PRODUCTS, formatPrice } from "@/data/demo-catalog";
+import { DEMO_PRODUCTS } from "@/data/demo-catalog";
+const { formatMoney } = useCurrency();
 
 const props = defineProps<{ section: PageSection }>();
 const { str, bool } = useSectionData(() => props.section);
@@ -131,10 +132,10 @@ const product = computed<DemoProduct | undefined>(
 
 const name = computed(() => str("productName", str("title", product.value?.title ?? "Product Name")));
 const price = computed(() =>
-  str("price") || (product.value ? formatPrice(product.value.price) : "$149.00"),
+  str("price") || (product.value ? formatMoney(product.value.price) : formatMoney(7450)),
 );
 const compareAt = computed(() =>
-  !str("price") && product.value?.compareAt ? formatPrice(product.value.compareAt) : "",
+  !str("price") && product.value?.compareAt ? formatMoney(product.value.compareAt) : "",
 );
 const description = computed(() =>
   str("description", product.value?.description ?? "Describe the product here. Highlight key features and benefits."),

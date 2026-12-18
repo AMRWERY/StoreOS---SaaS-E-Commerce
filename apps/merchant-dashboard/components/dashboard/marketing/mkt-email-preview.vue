@@ -32,7 +32,7 @@
                 <Icon name="ph:package-bold" class="text-lg text-tx-muted" />
               </div>
               <p class="truncate text-[11px] font-medium text-tx-primary">{{ p.name }}</p>
-              <p class="font-mono text-[11px] text-brand">{{ p.price.toLocaleString('en-US') }} EGP</p>
+              <p class="font-mono text-[11px] text-brand">{{ formatMoney(p.price, { maximumFractionDigits: 0 }) }}</p>
             </div>
           </div>
         </div>
@@ -51,6 +51,7 @@
 </template>
 
 <script lang="ts" setup>
+const { formatMoney } = useCurrency();
 import type { EmailBlock } from '@/types/marketing'
 
 defineProps<{

@@ -30,7 +30,7 @@
           </template>
 
           <template #cell(total)="{ item }">
-            <span class="font-bold">{{ item.total }}</span>
+            <span class="font-bold font-mono">{{ formatMoney(item.total) }}</span>
           </template>
 
           <template #cell(status)="{ item }">
@@ -54,6 +54,7 @@
 </template>
 
 <script lang="ts" setup>
+const { formatMoney } = useCurrency();
 const { recentOrders: orders } = storeToRefs(useDashboardStore());
 
 const { t } = useI18n();

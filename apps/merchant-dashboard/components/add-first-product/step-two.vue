@@ -65,20 +65,12 @@
           placeholder="Describe what you sell..."
         />
 
-        <!-- Country & Currency -->
-        <div class="grid grid-cols-2 gap-4">
-          <LazyVSelectInput
-            v-model="country"
-            label="Country"
-            :options="['United States', 'United Kingdom', 'Canada']"
-          />
-
-          <LazyVSelectInput
-            v-model="currency"
-            label="Currency"
-            :options="['USD ($)', 'EUR (€)', 'GBP (£)']"
-          />
-        </div>
+        <!-- Country -->
+        <LazyVSelectInput
+          v-model="country"
+          label="Country"
+          :options="['Egypt']"
+        />
 
         <!-- Footer Navigation -->
         <div class="flex items-center gap-4 mt-4">
@@ -136,8 +128,7 @@ const emit = defineEmits<{ next: []; prev: [] }>();
 // Prefilled from registration; edits flow back so the "store is live" URL matches.
 const { storeName } = useOnboarding();
 const description = ref("");
-const country = ref("United States");
-const currency = ref("USD ($)");
+const country = ref("Egypt");
 
 const handleContinue = () => {
   emit("next");

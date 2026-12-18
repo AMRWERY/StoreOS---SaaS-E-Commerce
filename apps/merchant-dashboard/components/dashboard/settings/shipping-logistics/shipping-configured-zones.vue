@@ -54,9 +54,8 @@
 
         <template #cell(flatPrice)="{ item }">
           <div class="flex items-center justify-end gap-2">
-            <span class="text-[10px] font-bold text-tx-muted">$</span>
-            <span class="text-sm font-bold text-tx-secondary">{{
-              item.flatPrice
+            <span class="text-sm font-bold text-tx-secondary font-mono">{{
+              formatMoney(item.flatPrice)
             }}</span>
           </div>
         </template>
@@ -64,18 +63,13 @@
         <template #cell(freeAbove)="{ item }">
           <div class="flex items-center justify-end gap-2">
             <span
-              v-if="item.freeAbove !== 'NOT AVAILABLE'"
-              class="text-[10px] font-bold text-tx-muted"
-              >$</span
-            >
-            <span
               :class="[
-                item.freeAbove === 'NOT AVAILABLE'
+                item.freeAbove === null
                   ? 'italic text-tx-muted text-[10px]'
-                  : 'text-sm font-bold text-tx-secondary',
+                  : 'text-sm font-bold text-tx-secondary font-mono',
               ]"
             >
-              {{ item.freeAbove }}
+              {{ item.freeAbove === null ? 'NOT AVAILABLE' : formatMoney(item.freeAbove) }}
             </span>
           </div>
         </template>
@@ -95,6 +89,7 @@
 </template>
 
 <script lang="ts" setup>
+const { formatMoney } = useCurrency();
 import type { TableHeader } from "@storeos/ui/types/VTable";
 import type { ShippingZone } from "@/types/shipping-logistics";
 
@@ -120,27 +115,27 @@ const zones = ref<ShippingZone[]>([
     name: "Domestic - US",
     regions: ["ALL_US"],
     extraCount: 2,
-    flatPrice: "5.00",
-    freeAbove: "75.00",
+    flatPrice: 5,
+    freeAbove: 75,
   },
   {
     name: "European Union",
     regions: ["DE", "FR", "IT"],
     extraCount: 24,
-    flatPrice: "18.50",
-    freeAbove: "150.00",
+    flatPrice: 18.5,
+    freeAbove: 150,
   },
   {
     name: "Asia Pacific",
     regions: ["JP", "SG", "AU"],
-    flatPrice: "22.00",
-    freeAbove: "NOT AVAILABLE",
+    flatPrice: 22,
+    freeAbove: null,
   },
   {
     name: "Canada & Mexico",
     regions: ["CA", "MX"],
-    flatPrice: "12.00",
-    freeAbove: "100.00",
+    flatPrice: 12,
+    freeAbove: 100,
   },
 ]);
 </script>

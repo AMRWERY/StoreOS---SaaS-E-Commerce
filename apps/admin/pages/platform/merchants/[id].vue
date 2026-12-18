@@ -233,7 +233,7 @@ definePageMeta({ layout: "platform" });
 
 const { t } = useI18n();
 const route = useRoute();
-const { num, percent } = usePlatformFormat();
+const { num, money, percent } = usePlatformFormat();
 const tones = usePlatformTones();
 
 const store = usePlatformMerchantsStore();
@@ -259,7 +259,7 @@ const profileRows = computed(() => {
     { label: t("platform.common.city"), value: m.city },
     {
       label: t("platform.common.gmv"),
-      value: `${t("platform.common.egp")} ${num(m.gmv)}`,
+      value: money(m.gmv),
       mono: true,
     },
     { label: t("platform.common.signupDate"), value: m.signupDate, mono: true },

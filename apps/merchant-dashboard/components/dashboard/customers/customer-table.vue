@@ -47,7 +47,7 @@
 
         <!-- Total Spent -->
         <template #cell(totalSpent)="{ item }">
-          <span class="font-bold text-sm">${{ item.totalSpent }}</span>
+          <span class="font-bold text-sm font-mono">{{ formatMoney(item.totalSpent) }}</span>
         </template>
 
         <!-- Last Active -->
@@ -112,6 +112,7 @@
 </template>
 
 <script lang="ts" setup>
+const { formatMoney } = useCurrency();
 import type { TableHeader } from "@storeos/ui/types/VTable";
 
 const props = defineProps<{

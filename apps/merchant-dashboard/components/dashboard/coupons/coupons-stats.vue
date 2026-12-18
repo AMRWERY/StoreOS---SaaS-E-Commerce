@@ -4,7 +4,7 @@
       v-for="stat in stats"
       :key="stat.label"
       :label="stat.labelKey ? t(stat.labelKey) : stat.label"
-      :value="stat.value"
+      :value="stat.isMoney ? formatMoney(Number(stat.value), { maximumFractionDigits: 0 }) : stat.value"
       :trend="stat.trend"
       iconName="ph:ticket-bold"
     />
@@ -15,6 +15,7 @@
 import type { Stat } from "@/types/coupons";
 
 const { t } = useI18n();
+const { formatMoney } = useCurrency();
 
 defineProps<{
   stats: Stat[];

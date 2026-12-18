@@ -5,7 +5,7 @@ export interface Customer {
   email: string;
   location: string;
   orders: number;
-  totalSpent: string;
+  totalSpent: number;
   lastActive: string;
   initials: string;
   avatarBg: string;
@@ -27,7 +27,7 @@ export interface CustomerOrder {
   id: string
   status: string
   date: string
-  total: string
+  total: number
   color: string
 }
 

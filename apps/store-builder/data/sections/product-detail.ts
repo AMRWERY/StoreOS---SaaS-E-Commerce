@@ -28,7 +28,7 @@ const def: SectionDefinition = {
     outOfStockText: 'Currently out of stock',
     buttonColor: '#4f46e5',
     perks: [
-      { text: 'Free shipping over $100' },
+      { text: 'Free shipping over EGP 5,000' },
       { text: '30-day easy returns' },
       { text: '2-year warranty' },
     ],

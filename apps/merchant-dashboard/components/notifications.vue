@@ -144,7 +144,7 @@
                     <p
                       class="text-xs text-tx-secondary mt-2 line-clamp-2 leading-relaxed font-medium"
                     >
-                      {{ n.message }}
+                      {{ n.amount === undefined ? n.message : n.message.replace('{amount}', formatMoney(n.amount)) }}
                     </p>
 
                     <div v-if="n.type === 'orders'" class="mt-4">
@@ -209,6 +209,7 @@
 </template>
 
 <script lang="ts" setup>
+const { formatMoney } = useCurrency();
 const notificationsStore = useNotificationsStore();
 const { activeTab, tabs, unreadCount, filteredNotifications } =
   storeToRefs(notificationsStore);

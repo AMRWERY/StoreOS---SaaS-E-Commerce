@@ -80,7 +80,7 @@
               {{
                 tier.free
                   ? t("home.pricing.free")
-                  : `$${billing === "annual" ? tier.annualPrice : tier.monthlyPrice}`
+                  : formatMoney(billing === "annual" ? tier.annualPrice : tier.monthlyPrice, { maximumFractionDigits: 0 })
               }}
             </span>
             <span v-if="!tier.free" class="mb-1 text-xs text-tx-muted">
@@ -94,7 +94,7 @@
             {{
               t("home.pricing.billedAnnually").replace(
                 "${amount}",
-                String((tier.monthlyPrice - tier.annualPrice) * 12),
+                formatMoney((tier.monthlyPrice - tier.annualPrice) * 12, { maximumFractionDigits: 0 }),
               )
             }}
           </p>
@@ -158,6 +158,7 @@
 import { buildPricingTiers } from "@/data/pricing-tiers";
 
 const { t } = useI18n();
+const { formatMoney } = useCurrency();
 const { planGateOpen } = useBuilderModals();
 const { hasFeature } = useAuth();
 

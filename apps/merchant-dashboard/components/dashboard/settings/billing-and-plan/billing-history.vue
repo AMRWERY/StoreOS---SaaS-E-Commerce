@@ -45,8 +45,8 @@
             }}</span>
           </template>
           <template #cell(amount)="{ item }">
-            <span class="text-sm font-bold text-tx-primary">{{
-              item.amount
+            <span class="text-sm font-bold text-tx-primary font-mono">{{
+              formatMoney(item.amount)
             }}</span>
           </template>
           <template #cell(status)="{ item }">
@@ -75,6 +75,7 @@
 </template>
 
 <script lang="ts" setup>
+const { formatMoney } = useCurrency();
 import type { TableHeader } from "@storeos/ui/types/VTable";
 
 const { t } = useI18n();
@@ -91,19 +92,19 @@ const invoices = [
   {
     id: "INV-2026-009",
     date: "Sep 24, 2026",
-    amount: "$261.50",
+    amount: 261.5,
     status: "PAID",
   },
   {
     id: "INV-2026-008",
     date: "Aug 24, 2026",
-    amount: "$249.00",
+    amount: 249,
     status: "PAID",
   },
   {
     id: "INV-2026-007",
     date: "Jul 24, 2026",
-    amount: "$249.00",
+    amount: 249,
     status: "PAID",
   },
 ];

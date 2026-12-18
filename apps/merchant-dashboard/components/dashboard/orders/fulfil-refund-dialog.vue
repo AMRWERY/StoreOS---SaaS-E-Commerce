@@ -106,9 +106,8 @@ const props = withDefaults(
     modelValue: boolean
     lines: RefundLineInput[]
     shippingPaid?: number
-    currency?: string
   }>(),
-  { shippingPaid: 0, currency: 'EGP' },
+  { shippingPaid: 0 },
 )
 
 const emit = defineEmits<{
@@ -155,7 +154,7 @@ const setAmount = (row: Row, v: string | number | boolean) => {
   row.amount = Math.max(0, Number(v) || 0)
 }
 
-const fmt = (n: number) => `${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${props.currency}`
+const { formatMoney: fmt } = useCurrency()
 const itemsTotal = computed(() => rows.value.reduce((s, r) => s + r.amount, 0))
 const shippingNum = computed(() => Math.min(props.shippingPaid, Math.max(0, Number(shipping.value) || 0)))
 const total = computed(() => itemsTotal.value + shippingNum.value)

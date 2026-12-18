@@ -168,12 +168,12 @@
                   </template>
                   <template #cell(unitPrice)="{ item }">
                     <span class="text-sm font-bold text-tx-secondary"
-                      >${{ item.unitPrice.toFixed(2) }}</span
+                      >{{ formatMoney(item.unitPrice) }}</span
                     >
                   </template>
                   <template #cell(total)="{ item }">
                     <span class="text-sm font-bold"
-                      >${{ (item.qty * item.unitPrice).toFixed(2) }}</span
+                      >{{ formatMoney(item.qty * item.unitPrice) }}</span
                     >
                   </template>
                 </LazyVTable>
@@ -187,19 +187,19 @@
                       class="flex justify-between text-xs font-bold text-tx-muted"
                     >
                       <span>Subtotal</span>
-                      <span>$189.00</span>
+                      <span class="font-mono">{{ formatMoney(189) }}</span>
                     </div>
                     <div
                       class="flex justify-between text-xs font-bold text-tx-muted"
                     >
                       <span>Shipping (Standard)</span>
-                      <span>$10.00</span>
+                      <span class="font-mono">{{ formatMoney(10) }}</span>
                     </div>
                     <div
                       class="flex justify-between text-xs font-bold text-tx-muted"
                     >
                       <span>Tax</span>
-                      <span>$0.00</span>
+                      <span class="font-mono">{{ formatMoney(0) }}</span>
                     </div>
                     <div
                       class="flex justify-between items-center pt-4 border-t border-border-subtle"
@@ -207,7 +207,7 @@
                       <span class="text-xs font-black tracking-widest"
                         >Total</span
                       >
-                      <span class="text-xl font-bold text-brand">$199.00</span>
+                      <span class="text-xl font-bold text-brand font-mono">{{ formatMoney(199) }}</span>
                     </div>
                   </div>
                 </div>
@@ -281,7 +281,7 @@
                 class="bg-bg-elevated border border-border-subtle p-4 rounded-xl"
               >
                 <p class="text-eyebrow mb-2">LTV</p>
-                <p class="text-[22px] font-semibold">$4,200</p>
+                <p class="text-[22px] font-semibold font-mono">{{ formatMoney(4200, { maximumFractionDigits: 0 }) }}</p>
               </div>
             </div>
           </div>
@@ -375,13 +375,13 @@
       v-model="refundOpen"
       :lines="refundLines"
       :shipping-paid="10"
-      currency="USD"
       @confirm="onRefund"
     />
   </div>
 </template>
 
 <script lang="ts" setup>
+const { formatMoney } = useCurrency();
 import type { RefundPayload } from "@/types/fulfillment";
 
 const route = useRoute();

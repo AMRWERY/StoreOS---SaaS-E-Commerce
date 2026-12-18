@@ -47,7 +47,7 @@
         <Icon name="ph:info-bold" class="text-accent mt-1 shrink-0" />
         <p class="text-[11px] text-accent leading-relaxed font-medium">
           Your card will be charged
-          <span class="text-tx-primary font-bold">$249.00</span> automatically
+          <span class="text-tx-primary font-bold font-mono">{{ formatMoney(249) }}</span> automatically
           on October 24.
         </p>
       </div>
@@ -56,5 +56,6 @@
 </template>
 
 <script lang="ts" setup>
+const { formatMoney } = useCurrency();
 const { t } = useI18n();
 </script>

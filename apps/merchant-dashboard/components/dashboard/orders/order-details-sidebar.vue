@@ -106,7 +106,7 @@
                   </p>
                 </div>
                 <div class="text-end">
-                  <p class="text-xs font-bold text-tx-primary">$189.00</p>
+                  <p class="text-xs font-bold text-tx-primary font-mono">{{ formatMoney(189) }}</p>
                   <p class="text-[10px] text-tx-muted font-black">×1</p>
                 </div>
               </div>
@@ -119,21 +119,21 @@
               class="flex justify-between text-xs font-bold text-tx-secondary"
             >
               <span>{{ t("dashboard.orders.subtotal") }}</span>
-              <span>$1,088.00</span>
+              <span class="font-mono">{{ formatMoney(1088) }}</span>
             </div>
             <div
               class="flex justify-between text-xs font-bold text-tx-secondary"
             >
               <span>{{ t("dashboard.orders.shippingExpress") }}</span>
-              <span>$162.00</span>
+              <span class="font-mono">{{ formatMoney(162) }}</span>
             </div>
             <div class="flex justify-between items-end pt-4">
               <span
                 class="text-sm font-black text-tx-primary tracking-widest"
                 >{{ t("dashboard.orders.total") }}</span
               >
-              <span class="text-xl font-bold text-brand"
-                >${{ order.total }}</span
+              <span class="text-xl font-bold text-brand font-mono"
+                >{{ formatMoney(order.total) }}</span
               >
             </div>
           </div>
@@ -159,6 +159,7 @@
 </template>
 
 <script lang="ts" setup>
+const { formatMoney } = useCurrency();
 const { t } = useI18n();
 const localePath = useLocalePath();
 

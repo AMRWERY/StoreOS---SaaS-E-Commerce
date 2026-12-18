@@ -158,6 +158,10 @@
 // Templates do not get Nuxt auto-imports on the client, so import it explicitly.
 import { wordReveal } from "#imports";
 const { t } = useI18n();
+const { formatMoney, formatMoneyCompact } = useCurrency();
+const fmt = (amount: number): string =>
+  formatMoney(amount, { maximumFractionDigits: 0 });
+const fmtCompact = (amount: number): string => formatMoneyCompact(amount);
 const activeTab = ref("orders");
 
 const features = computed(() => [
@@ -226,7 +230,7 @@ const OrdersPreview = defineComponent({
       {
         id: "#SO-9825",
         customer: "Ethan Laurent",
-        total: "$1,250",
+        total: fmt(62500),
         status: "NEW",
         bg: "bg-brand-dim",
         color: "text-brand",
@@ -234,7 +238,7 @@ const OrdersPreview = defineComponent({
       {
         id: "#SO-9824",
         customer: "Marcus Kane",
-        total: "$429",
+        total: fmt(21450),
         status: "SHIPPED",
         bg: "bg-status-purple-dim",
         color: "text-status-purple",
@@ -242,7 +246,7 @@ const OrdersPreview = defineComponent({
       {
         id: "#SO-9823",
         customer: "Sarah Chen",
-        total: "$2,190",
+        total: fmt(109500),
         status: "CONFIRMED",
         bg: "bg-info-dim",
         color: "text-info",
@@ -250,7 +254,7 @@ const OrdersPreview = defineComponent({
       {
         id: "#SO-9822",
         customer: "Jordan Hayes",
-        total: "$812",
+        total: fmt(40600),
         status: "DELIVERED",
         bg: "bg-success-dim",
         color: "text-success",
@@ -258,7 +262,7 @@ const OrdersPreview = defineComponent({
       {
         id: "#SO-9821",
         customer: "Elena Rodriguez",
-        total: "$340",
+        total: fmt(17000),
         status: "CANCELLED",
         bg: "bg-danger-dim",
         color: "text-danger",
@@ -499,9 +503,9 @@ const AnalyticsPreview = defineComponent({
           "div",
           { class: "grid grid-cols-3 gap-3 mb-5" },
           [
-            { label: "REVENUE", val: "$42,340", trend: "+12.5%", up: true },
+            { label: "REVENUE", val: fmtCompact(2117000), trend: "+12.5%", up: true },
             { label: "ORDERS", val: "1,240", trend: "+8.2%", up: true },
-            { label: "AVG ORDER", val: "$33.20", trend: "-2.1%", up: false },
+            { label: "AVG ORDER", val: fmt(1660), trend: "-2.1%", up: false },
           ].map((k) =>
             h(
               "div",
@@ -583,7 +587,7 @@ const CustomersPreview = defineComponent({
         bg: "bg-orange-500/20 text-orange-400",
         name: "Alex Rivera",
         orders: 42,
-        spent: "$14,208",
+        spent: fmt(710400),
         tag: "VIP",
       },
       {
@@ -591,7 +595,7 @@ const CustomersPreview = defineComponent({
         bg: "bg-gray-500/20 text-tx-secondary",
         name: "Jordan Hayes",
         orders: 124,
-        spent: "$32,110",
+        spent: fmt(1605500),
         tag: "WHOLESALE",
       },
       {
@@ -599,7 +603,7 @@ const CustomersPreview = defineComponent({
         bg: "bg-indigo-500/20 text-indigo-400",
         name: "Sarah Miller",
         orders: 18,
-        spent: "$5,432",
+        spent: fmt(271600),
         tag: "REGULAR",
       },
     ];
@@ -617,7 +621,7 @@ const CustomersPreview = defineComponent({
           "div",
           { class: "grid grid-cols-3 gap-3 mb-5" },
           [
-            { label: "AVG LTV", val: "$1,240", color: "text-brand" },
+            { label: "AVG LTV", val: fmt(62000), color: "text-brand" },
             { label: "CHURN RISK", val: "4.2%", color: "text-warning" },
             { label: "ACTIVE NOW", val: "84", color: "text-success" },
           ].map((s) =>

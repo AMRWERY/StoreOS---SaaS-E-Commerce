@@ -61,6 +61,8 @@ export interface OrderEvent {
   actor: string
   at: string
   note?: string
+  /** Money amount (EGP), e.g. a refund total. */
+  amount?: number
 }
 
 export interface OrderNote {

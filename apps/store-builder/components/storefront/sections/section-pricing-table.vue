@@ -41,7 +41,7 @@
           <div :class="isRows ? 'sm:w-48 sm:shrink-0' : ''">
             <h3 class="text-sm font-bold text-neutral-900">{{ plan.name }}</h3>
             <div class="mt-3 flex items-baseline gap-1">
-              <span class="text-4xl font-bold text-neutral-900">{{ str("currency") }}{{ priceFor(plan.price) }}</span>
+              <span class="text-4xl font-bold text-neutral-900">{{ priceFor(plan.price) }}</span>
               <span class="text-sm text-neutral-500">{{ plan.period }}</span>
             </div>
           </div>
@@ -67,6 +67,7 @@
 <script lang="ts" setup>
 import type { PageSection } from "@/types/sections";
 
+const { formatMoney } = useCurrency();
 const props = defineProps<{ section: PageSection }>();
 const { str, num, list } = useSectionData(() => props.section);
 
@@ -125,7 +126,7 @@ const buttonClass = (highlighted: unknown): string => {
 const priceFor = (price: unknown): string => {
   const monthly = Number(price) || 0;
   const value = billing.value === "yearly" ? monthly * (1 - discount.value / 100) : monthly;
-  return Number.isInteger(value) ? String(value) : value.toFixed(2);
+  return formatMoney(value, { maximumFractionDigits: 0, minimumFractionDigits: 0 });
 }
 
 const featuresOf = (text: unknown): string[] => {

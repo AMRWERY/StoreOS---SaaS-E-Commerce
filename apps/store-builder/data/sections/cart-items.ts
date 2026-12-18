@@ -12,8 +12,8 @@ const def: SectionDefinition = {
     variant: 'table',
     heading: 'Shopping cart',
     summaryTitle: 'Order summary',
-    freeShippingThreshold: 100,
-    shippingFee: 8,
+    freeShippingThreshold: 5000,
+    shippingFee: 400,
     showCoupon: true,
     couponHint: 'Try code WELCOME10 for 10% off',
     showShippingProgress: true,
@@ -49,8 +49,8 @@ const def: SectionDefinition = {
     {
       title: 'Shipping',
       fields: [
-        { key: 'freeShippingThreshold', label: 'Free shipping threshold ($)', type: 'number', min: 0 },
-        { key: 'shippingFee', label: 'Shipping fee ($)', type: 'number', min: 0 },
+        { key: 'freeShippingThreshold', label: 'Free shipping threshold (EGP)', type: 'number', min: 0 },
+        { key: 'shippingFee', label: 'Shipping fee (EGP)', type: 'number', min: 0 },
         { key: 'showShippingProgress', label: 'Show progress bar', type: 'toggle' },
         { key: 'showCoupon', label: 'Show coupon field', type: 'toggle' },
       ],

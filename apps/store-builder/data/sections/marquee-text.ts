@@ -8,7 +8,7 @@ const def: SectionDefinition = {
   icon: 'ph:text-aa-bold',
   defaults: {
     items: [
-      { text: 'Free shipping over $50' },
+      { text: 'Free shipping over EGP 2,500' },
       { text: 'New arrivals every week' },
       { text: '30-day easy returns' },
     ],

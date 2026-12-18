@@ -45,10 +45,10 @@
           </div>
           <div :class="variant === 'top' ? 'w-48' : ''">
             <div class="flex justify-between text-xs text-neutral-500">
-              <span>{{ formatPrice(0) }}</span>
-              <span class="font-semibold text-neutral-900">{{ formatPrice(maxPrice) }}</span>
+              <span>{{ formatMoney(0) }}</span>
+              <span class="font-semibold text-neutral-900">{{ formatMoney(maxPrice) }}</span>
             </div>
-            <input v-model.number="maxPrice" type="range" min="0" :max="PRICE_MAX" step="5" class="mt-2 w-full accent-indigo-600" />
+            <input v-model.number="maxPrice" type="range" min="0" :max="PRICE_MAX" step="50" class="mt-2 w-full accent-indigo-600" />
           </div>
           <label class="flex items-center gap-2 text-sm text-neutral-900">
             <input v-model="inStockOnly" type="checkbox" class="size-4 rounded accent-indigo-600" />
@@ -84,9 +84,9 @@
                   {{ p.rating }} ({{ p.reviews }})
                 </div>
                 <div class="mt-2 flex items-baseline gap-2">
-                  <span class="text-sm font-bold text-neutral-900">{{ formatPrice(p.price) }}</span>
+                  <span class="text-sm font-bold text-neutral-900">{{ formatMoney(p.price) }}</span>
                   <span v-if="p.compareAt" class="text-xs text-neutral-400 line-through">
-                    {{ formatPrice(p.compareAt) }}
+                    {{ formatMoney(p.compareAt) }}
                   </span>
                 </div>
                 <button
@@ -134,7 +134,8 @@
 
 <script lang="ts" setup>
 import type { PageSection } from "@/types/sections";
-import { DEMO_PRODUCTS, DEMO_CATEGORIES, formatPrice } from "@/data/demo-catalog";
+import { DEMO_PRODUCTS, DEMO_CATEGORIES } from "@/data/demo-catalog";
+const { formatMoney } = useCurrency();
 
 const props = defineProps<{ section: PageSection }>();
 const { str, num, bool } = useSectionData(() => props.section);
@@ -149,7 +150,7 @@ const filtersClass = computed(() =>
     : "shrink-0 space-y-5 rounded-2xl border border-neutral-200 p-4 lg:w-56",
 );
 
-const PRICE_MAX = Math.ceil(Math.max(...DEMO_PRODUCTS.map((p) => p.price)) / 5) * 5;
+const PRICE_MAX = Math.ceil(Math.max(...DEMO_PRODUCTS.map((p) => p.price)) / 50) * 50;
 const sortOptions = [
   { value: "featured", label: "Featured" },
   { value: "price_asc", label: "Price: low to high" },

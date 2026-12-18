@@ -12,14 +12,14 @@
       />
       <platform-kpi-card
         :label="t('platform.overview.kpi.mrr')"
-        :value="`${t('platform.common.egp')} ${compact(overview.mrr)}`"
+        :value="moneyCompact(overview.mrr)"
         icon="ph:repeat"
         icon-color="text-success"
         :sub="t('platform.overview.kpi.mrrSub')"
       />
       <platform-kpi-card
         :label="t('platform.overview.kpi.gmv')"
-        :value="`${t('platform.common.egp')} ${compact(overview.gmv)}`"
+        :value="moneyCompact(overview.gmv)"
         icon="ph:chart-line-up"
         icon-color="text-info"
         :sub="t('platform.overview.kpi.gmvSub')"
@@ -129,7 +129,7 @@ definePageMeta({ layout: 'platform' })
 
 const { t } = useI18n()
 const localePath = useLocalePath()
-const { num, compact } = usePlatformFormat()
+const { num, compact, moneyCompact } = usePlatformFormat()
 const tones = usePlatformTones()
 
 useSeoMeta({ title: t('platform.overview.title'), robots: 'noindex, nofollow' })

@@ -89,13 +89,15 @@
 <script lang="ts" setup>
 // Templates do not get Nuxt auto-imports on the client, so import it explicitly.
 import { wordReveal } from "#imports";
+const { formatMoney } = useCurrency();
+const money = (amount: number): string => formatMoney(amount, { maximumFractionDigits: 0 });
 const perks = [
   { icon: 'ph:globe-bold', title: 'Remote-first', description: 'Work from anywhere. We hire globally and have no mandatory office days.' },
-  { icon: 'ph:currency-dollar-bold', title: 'Competitive pay', description: 'Top-of-market salaries with equity participation for every full-time hire.' },
-  { icon: 'ph:book-open-bold', title: 'Learning budget', description: '$2,000/year for courses, conferences, and books. No approval needed.' },
+  { icon: 'ph:money-bold', title: 'Competitive pay', description: 'Top-of-market salaries with equity participation for every full-time hire.' },
+  { icon: 'ph:book-open-bold', title: 'Learning budget', description: `${money(100000)}/year for courses, conferences, and books. No approval needed.` },
   { icon: 'ph:heartbeat-bold', title: 'Health coverage', description: 'Full medical, dental, and vision coverage for you and your dependents.' },
   { icon: 'ph:sun-bold', title: 'Flexible PTO', description: 'Unlimited vacation with a 15-day minimum we actually enforce.' },
-  { icon: 'ph:devices-bold', title: 'Equipment stipend', description: '$3,000 equipment budget to set up the workspace that works for you.' },
+  { icon: 'ph:devices-bold', title: 'Equipment stipend', description: `${money(150000)} equipment budget to set up the workspace that works for you.` },
 ]
 
 const roles = [

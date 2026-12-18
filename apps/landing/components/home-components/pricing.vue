@@ -98,11 +98,11 @@
                 {{
                   tier.free
                     ? t("home.pricing.free")
-                    : `$${
+                    : planPrice(
                         billing === "annual"
                           ? tier.annualPrice
-                          : tier.monthlyPrice
-                      }`
+                          : tier.monthlyPrice,
+                      )
                 }}
               </span>
               <span v-if="!tier.free" class="text-tx-muted mb-1.5">{{
@@ -116,7 +116,7 @@
               {{
                 t("home.pricing.billedAnnually").replace(
                   "${amount}",
-                  String((tier.monthlyPrice - tier.annualPrice) * 12),
+                  planPrice((tier.monthlyPrice - tier.annualPrice) * 12),
                 )
               }}
             </p>
@@ -326,10 +326,12 @@
           <p class="font-bold text-sm">
             <template v-if="selectedTier.free">Free</template>
             <template v-else
-              >${{
-                billing === "annual"
-                  ? selectedTier.annualPrice
-                  : selectedTier.monthlyPrice
+              >{{
+                planPrice(
+                  billing === "annual"
+                    ? selectedTier.annualPrice
+                    : selectedTier.monthlyPrice,
+                )
               }}<span class="text-tx-muted font-normal text-xs"
                 >/mo</span
               ></template
@@ -400,6 +402,9 @@ import type { Tier } from "@/types/pricing";
 import type { Plan } from "@/types/pricing";
 
 const { t } = useI18n();
+const { formatMoney } = useCurrency();
+const planPrice = (amount: number): string =>
+  formatMoney(amount, { maximumFractionDigits: 0 });
 const localePath = useLocalePath();
 const { dashboardUrl } = useAppUrls();
 // The dashboard is a separate deployment, so these are full-page navigations.
@@ -519,8 +524,8 @@ const tiers = computed(() => [
     name: t("home.pricing.tiers.starter.name"),
     plan: "starter" as Plan,
     tagline: t("home.pricing.tiers.starter.tagline"),
-    monthlyPrice: 19,
-    annualPrice: 15,
+    monthlyPrice: 950,
+    annualPrice: 750,
     icon: "ph:rocket-launch-fill",
     iconBg: "bg-bg-elevated",
     iconColor: "text-tx-secondary",
@@ -571,8 +576,8 @@ const tiers = computed(() => [
     name: t("home.pricing.tiers.growth.name"),
     plan: "growth" as Plan,
     tagline: t("home.pricing.tiers.growth.tagline"),
-    monthlyPrice: 49,
-    annualPrice: 39,
+    monthlyPrice: 2450,
+    annualPrice: 1950,
     icon: "ph:chart-line-up-fill",
     iconBg: "bg-brand-dim",
     iconColor: "text-brand",
@@ -623,8 +628,8 @@ const tiers = computed(() => [
     name: t("home.pricing.tiers.enterprise.name"),
     plan: "enterprise" as Plan,
     tagline: t("home.pricing.tiers.enterprise.tagline"),
-    monthlyPrice: 99,
-    annualPrice: 79,
+    monthlyPrice: 4950,
+    annualPrice: 3950,
     icon: "ph:buildings-fill",
     iconBg: "bg-info-dim",
     iconColor: "text-info",

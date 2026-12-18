@@ -13,7 +13,7 @@ export const useCustomersStore = defineStore('customers', () => {
       email: 'alex.rivera@example.com',
       location: 'San Francisco, CA',
       orders: 42,
-      totalSpent: '14,208.50',
+      totalSpent: 14208.5,
       lastActive: '2 days ago',
       initials: 'AR',
       avatarBg: 'bg-orange-500/20 text-orange-500',
@@ -26,7 +26,7 @@ export const useCustomersStore = defineStore('customers', () => {
       email: 's.miller@designstack.io',
       location: 'Austin, TX',
       orders: 18,
-      totalSpent: '5,432.10',
+      totalSpent: 5432.1,
       lastActive: '5 hours ago',
       initials: 'SM',
       avatarBg: 'bg-indigo-500/20 text-indigo-400',
@@ -39,7 +39,7 @@ export const useCustomersStore = defineStore('customers', () => {
       email: 'j.hayes@merchantmail.com',
       location: 'London, UK',
       orders: 124,
-      totalSpent: '32,110.00',
+      totalSpent: 32110,
       lastActive: 'Just now',
       initials: 'JH',
       avatarBg: 'bg-gray-500/20 text-tx-secondary',
@@ -52,7 +52,7 @@ export const useCustomersStore = defineStore('customers', () => {
       email: 'elena.k@service.com',
       location: 'Seattle, WA',
       orders: 3,
-      totalSpent: '890.45',
+      totalSpent: 890.45,
       lastActive: '1 month ago',
       initials: 'EK',
       avatarBg: 'bg-orange-800/20 text-orange-300',
@@ -65,7 +65,7 @@ export const useCustomersStore = defineStore('customers', () => {
       email: 'm.chen@goldtier.com',
       location: 'New York, NY',
       orders: 28,
-      totalSpent: '8,244.00',
+      totalSpent: 8244,
       lastActive: '3 days ago',
       initials: 'MC',
       avatarBg: 'bg-yellow-500/20 text-yellow-400',
@@ -78,7 +78,7 @@ export const useCustomersStore = defineStore('customers', () => {
       email: 'p.nair@techcorp.in',
       location: 'Mumbai, India',
       orders: 7,
-      totalSpent: '2,104.80',
+      totalSpent: 2104.8,
       lastActive: '1 week ago',
       initials: 'PN',
       avatarBg: 'bg-emerald-500/20 text-emerald-400',
@@ -87,7 +87,7 @@ export const useCustomersStore = defineStore('customers', () => {
   ])
 
   const stats = ref([
-    { label: 'AVG LTV', value: '$1,240.80', trend: '+12.4% from last quarter', iconName: 'ph:chart-line-up-bold', trendColor: 'text-emerald-500' },
+    { label: 'AVG LTV', value: 1240.8, isMoney: true, trend: '+12.4% from last quarter', iconName: 'ph:chart-line-up-bold', trendColor: 'text-emerald-500' },
     { label: 'CHURN RISK', value: '4.2%', trend: '-0.8% decrease in retention', iconName: 'ph:warning-bold', trendColor: 'text-orange-500', iconColor: 'text-orange-500' },
     { label: 'ACTIVE NOW', value: '84', sub: 'Browsing admin right now', iconName: 'fluent-emoji-flat:sparkles', iconColor: 'text-orange-400' }
   ])
@@ -110,10 +110,10 @@ export const useCustomersStore = defineStore('customers', () => {
   ])
 
   const customerDetailOrders = ref<CustomerOrder[]>([
-    { id: '#ORD-9921', status: 'DELIVERED', date: 'Feb 24, 2026', total: '1,240.00', color: 'text-emerald-500 bg-emerald-500/10' },
-    { id: '#ORD-9844', status: 'IN TRANSIT', date: 'Feb 18, 2026', total: '450.50', color: 'text-blue-400 bg-blue-400/10' },
-    { id: '#ORD-9710', status: 'DELIVERED', date: 'Feb 02, 2026', total: '2,100.00', color: 'text-emerald-500 bg-emerald-500/10' },
-    { id: '#ORD-9655', status: 'CANCELLED', date: 'Jan 28, 2026', total: '0.00', color: 'text-red-500 bg-red-500/10' },
+    { id: '#ORD-9921', status: 'DELIVERED', date: 'Feb 24, 2026', total: 1240, color: 'text-emerald-500 bg-emerald-500/10' },
+    { id: '#ORD-9844', status: 'IN TRANSIT', date: 'Feb 18, 2026', total: 450.5, color: 'text-blue-400 bg-blue-400/10' },
+    { id: '#ORD-9710', status: 'DELIVERED', date: 'Feb 02, 2026', total: 2100, color: 'text-emerald-500 bg-emerald-500/10' },
+    { id: '#ORD-9655', status: 'CANCELLED', date: 'Jan 28, 2026', total: 0, color: 'text-red-500 bg-red-500/10' },
   ])
 
   const customerDetailNotes = ref<CustomerNote[]>([
@@ -128,10 +128,10 @@ export const useCustomersStore = defineStore('customers', () => {
   ])
 
   const customerDetailStats = ref([
-    { label: 'Total Orders', value: '42', prefix: '' },
-    { label: 'Total Spent', value: '14,208.5', prefix: '$' },
-    { label: 'Avg Order Value', value: '338.29', prefix: '$' },
-    { label: 'Last Order', value: 'Feb 24, 2026', prefix: '' },
+    { label: 'Total Orders', value: '42' },
+    { label: 'Total Spent', value: 14208.5, isMoney: true },
+    { label: 'Avg Order Value', value: 338.29, isMoney: true },
+    { label: 'Last Order', value: 'Feb 24, 2026' },
   ])
 
   const addNote = (text: string) => {

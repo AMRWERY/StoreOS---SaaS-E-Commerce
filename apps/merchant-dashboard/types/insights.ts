@@ -146,31 +146,3 @@ export interface SubscriptionInvoice {
   issuedAt: string
 }
 
-/** All 22 Arab League markets — mirrors ARAB_MARKETS in layers/core/utils/currencies.ts. */
-export type MarketCode =
-  | 'EG' | 'SA' | 'AE' | 'KW' | 'QA' | 'BH' | 'OM' | 'JO' | 'LB' | 'SY' | 'IQ'
-  | 'YE' | 'PS' | 'LY' | 'TN' | 'DZ' | 'MA' | 'MR' | 'SD' | 'SO' | 'DJ' | 'KM'
-export type RatePolicy = 'auto' | 'manual'
-export type RoundingRule = 'none' | 'whole' | 'five' | 'ninetyNine'
-export type DomainStrategy = 'domain' | 'subfolder' | 'subdomain'
-export type MarketShipping = 'bosta' | 'aramex' | 'dhl' | 'pickup'
-export type MarketPayment = 'cod' | 'card' | 'fawry' | 'wallet' | 'mada' | 'applePay'
-export interface Market {
-  code: MarketCode
-  primary: boolean
-  currency: string
-  language: 'ar' | 'en'
-  ratePolicy: RatePolicy
-  /** 1 EGP = rate x currency. */
-  rate: number
-  rounding: RoundingRule
-  domainStrategy: DomainStrategy
-  domain: string
-  shipping: MarketShipping[]
-  payment: MarketPayment[]
-}
-export interface PriceListProduct {
-  id: string
-  name: string
-  base: number
-}

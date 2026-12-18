@@ -43,7 +43,7 @@
                     <span v-if="line.size">{{ line.size }}</span>
                     <span v-if="line.color" class="inline-block size-3 rounded-full border border-neutral-200" :style="{ backgroundColor: line.color }" />
                   </p>
-                  <p v-if="variant === 'compact'" class="mt-0.5 text-xs text-neutral-400">{{ formatPrice(line.product.price) }}</p>
+                  <p v-if="variant === 'compact'" class="mt-0.5 text-xs text-neutral-400">{{ formatMoney(line.product.price) }}</p>
                 </div>
               </div>
 
@@ -57,7 +57,7 @@
                 </button>
               </div>
 
-              <span class="text-end text-sm font-bold text-neutral-900">{{ formatPrice(line.product.price * line.qty) }}</span>
+              <span class="text-end text-sm font-bold text-neutral-900">{{ formatMoney(line.product.price * line.qty) }}</span>
 
               <button type="button" class="justify-self-end text-neutral-400" aria-label="Remove" @click="cart.remove(i)">
                 <Icon name="ph:trash-bold" />
@@ -71,7 +71,7 @@
 
           <div v-if="bool('showShippingProgress')" class="space-y-1.5">
             <p class="text-xs text-neutral-500">
-              <template v-if="remaining > 0">{{ formatPrice(remaining) }} to free shipping</template>
+              <template v-if="remaining > 0">{{ formatMoney(remaining) }} to free shipping</template>
               <template v-else>Free shipping unlocked</template>
             </p>
             <div class="h-2 overflow-hidden rounded-full bg-neutral-100">
@@ -99,19 +99,19 @@
           <dl class="space-y-2 border-t border-neutral-200 pt-4 text-sm">
             <div class="flex justify-between text-neutral-500">
               <dt>Subtotal</dt>
-              <dd class="font-medium text-neutral-900">{{ formatPrice(cart.subtotal.value) }}</dd>
+              <dd class="font-medium text-neutral-900">{{ formatMoney(cart.subtotal.value) }}</dd>
             </div>
             <div v-if="cart.discount.value > 0" class="flex justify-between text-emerald-600">
               <dt>{{ cart.coupon.value.toUpperCase() }}</dt>
-              <dd class="font-medium">-{{ formatPrice(cart.discount.value) }}</dd>
+              <dd class="font-medium">-{{ formatMoney(cart.discount.value) }}</dd>
             </div>
             <div class="flex justify-between text-neutral-500">
               <dt>Shipping</dt>
-              <dd class="font-medium text-neutral-900">{{ shipping === 0 ? "Free" : formatPrice(shipping) }}</dd>
+              <dd class="font-medium text-neutral-900">{{ shipping === 0 ? "Free" : formatMoney(shipping) }}</dd>
             </div>
             <div class="flex justify-between border-t border-neutral-200 pt-3 text-base font-bold text-neutral-900">
               <dt>Total</dt>
-              <dd>{{ formatPrice(cart.total.value + shipping) }}</dd>
+              <dd>{{ formatMoney(cart.total.value + shipping) }}</dd>
             </div>
           </dl>
 
@@ -131,7 +131,7 @@
 
 <script lang="ts" setup>
 import type { PageSection } from "@/types/sections";
-import { formatPrice } from "@/data/demo-catalog";
+const { formatMoney } = useCurrency();
 
 const props = defineProps<{ section: PageSection }>();
 const { str, num, bool } = useSectionData(() => props.section);
@@ -163,13 +163,13 @@ const ui = computed(() => UI[variant.value as keyof typeof UI] ?? UI.table);
 const code = ref(cart.coupon.value);
 const couponState = ref<"idle" | "ok" | "bad">("idle");
 
-const threshold = computed(() => num("freeShippingThreshold", 100));
+const threshold = computed(() => num("freeShippingThreshold", 5000));
 const remaining = computed(() => Math.max(0, threshold.value - cart.total.value));
 const progress = computed(() =>
   threshold.value > 0 ? Math.min(100, (cart.total.value / threshold.value) * 100) : 100,
 );
 const shipping = computed(() =>
-  cart.items.value.length === 0 || cart.total.value >= threshold.value ? 0 : num("shippingFee", 8),
+  cart.items.value.length === 0 || cart.total.value >= threshold.value ? 0 : num("shippingFee", 400),
 );
 
 const apply = () => {

@@ -44,11 +44,10 @@
             {{ t("dashboard.settings.billing.currentMonthlyTotal") }}
           </p>
           <div class="flex items-start">
-            <span class="text-xl font-bold text-tx-muted mt-1">$</span>
-            <span class="text-5xl font-bold tracking-tighter">249.00</span>
+            <span class="text-5xl font-bold tracking-tighter font-mono">{{ formatMoney(249) }}</span>
           </div>
           <p class="text-[9px] font-bold text-tx-muted mt-3">
-            + $12.50 Overages
+            + {{ formatMoney(12.5) }} Overages
           </p>
         </div>
       </div>
@@ -79,6 +78,7 @@
 </template>
 
 <script lang="ts" setup>
+const { formatMoney } = useCurrency();
 const { t } = useI18n();
 
 const usageMetrics = computed(() => [

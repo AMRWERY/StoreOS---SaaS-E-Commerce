@@ -13,6 +13,7 @@
 </template>
 
 <script lang="ts" setup>
+const { formatMoney } = useCurrency();
 const { t } = useI18n();
 const { stats } = storeToRefs(useDashboardStore());
 
@@ -21,6 +22,7 @@ const localizedStats = computed(() =>
     label: rest.label,
     props: {
       ...rest,
+      value: rest.isMoney ? formatMoney(Number(rest.value), { maximumFractionDigits: 0 }) : rest.value,
       label: t(labelKey),
       trend: trendKey ? t(trendKey) : rest.trend,
     },

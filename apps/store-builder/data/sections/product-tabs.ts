@@ -20,7 +20,7 @@ const def: SectionDefinition = {
     ],
     shippingTitle: 'Shipping & returns',
     shippingText:
-      'Free standard shipping on orders over $100. Orders ship within 24 hours and arrive in 3-5 business days. Return any item within 30 days for a full refund.',
+      'Free standard shipping on orders over EGP 5,000. Orders ship within 24 hours and arrive in 3-5 business days. Return any item within 30 days for a full refund.',
   },
   groups: [
     {

@@ -10,7 +10,7 @@
             class="flex justify-between text-[10px] font-black tracking-widest"
           >
             <span class="text-tx-secondary">{{ cat.name }}</span>
-            <span class="text-tx-primary">{{ cat.amount }}</span>
+            <span class="text-tx-primary font-mono">{{ formatMoney(cat.amount) }}</span>
           </div>
 
           <LazyVProgressBar :progress="cat.percentage" color="indigo" shadow />
@@ -21,6 +21,7 @@
 </template>
 
 <script lang="ts" setup>
+const { formatMoney } = useCurrency();
 import type { CategoryRevenue } from "@/types/analytics";
 
 defineProps<{

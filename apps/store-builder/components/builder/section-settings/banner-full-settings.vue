@@ -47,7 +47,7 @@
 const { str, num } = useSectionSettingsForm();
 
 const variant = str("variant", "overlay");
-const title = str("title", "Free shipping over $50");
+const title = str("title", "Free shipping over EGP 2,500");
 const subtitle = str("subtitle", "");
 const ctaText = str("cta_text", "Shop now");
 const ctaUrl = str("cta_url", "");

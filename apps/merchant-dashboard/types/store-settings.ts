@@ -11,7 +11,6 @@ export interface StoreData {
     state: string
     zip: string
     country: string
-    currency: string
     timezone: string
     unitSystem: string
     language: string

@@ -12,7 +12,7 @@ export const useProductsStore = defineStore("products", () => {
     {
       id: 1,
       name: "Studio One Headphones",
-      price: "249.00",
+      price: 249,
       category: "ELECTRONICS",
       status: "active",
       stock: 28,
@@ -21,7 +21,7 @@ export const useProductsStore = defineStore("products", () => {
     {
       id: 2,
       name: "Chronos Minimal White",
-      price: "129.00",
+      price: 129,
       category: "FASHION",
       status: "low_stock",
       stock: 3,
@@ -30,7 +30,7 @@ export const useProductsStore = defineStore("products", () => {
     {
       id: 3,
       name: "Aviator Series II",
-      price: "89.00",
+      price: 89,
       category: "FASHION",
       status: "out_of_stock",
       stock: 0,
@@ -39,7 +39,7 @@ export const useProductsStore = defineStore("products", () => {
     {
       id: 4,
       name: "Lumine Essence Kit",
-      price: "56.00",
+      price: 56,
       category: "BEAUTY",
       status: "active",
       stock: 112,
@@ -48,7 +48,7 @@ export const useProductsStore = defineStore("products", () => {
     {
       id: 5,
       name: "Nordic Oak Chair",
-      price: "320.00",
+      price: 320,
       category: "FURNITURE",
       status: "inactive",
       stock: 8,
@@ -57,7 +57,7 @@ export const useProductsStore = defineStore("products", () => {
     {
       id: 6,
       name: "Carbon Night Edition",
-      price: "458.00",
+      price: 458,
       category: "FASHION",
       status: "low_stock",
       stock: 2,
@@ -66,7 +66,7 @@ export const useProductsStore = defineStore("products", () => {
     {
       id: 7,
       name: "Pixel Click Pro",
-      price: "75.00",
+      price: 75,
       category: "ELECTRONICS",
       status: "active",
       stock: 45,
@@ -75,7 +75,7 @@ export const useProductsStore = defineStore("products", () => {
     {
       id: 8,
       name: "Capture X100",
-      price: "1,199.00",
+      price: 1199,
       category: "ELECTRONICS",
       status: "out_of_stock",
       stock: 4,
@@ -84,7 +84,7 @@ export const useProductsStore = defineStore("products", () => {
     {
       id: 9,
       name: "Pro-X Wireless Headset",
-      price: "199.00",
+      price: 199,
       category: "ELECTRONICS",
       status: "active",
       stock: 16,
@@ -93,7 +93,7 @@ export const useProductsStore = defineStore("products", () => {
     {
       id: 10,
       name: "Mechanical Deck V3",
-      price: "159.00",
+      price: 159,
       category: "PERIPHERALS",
       status: "low_stock",
       stock: 3,

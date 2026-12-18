@@ -114,7 +114,7 @@
         </div>
 
         <div class="col-span-2 text-center flex flex-col items-center gap-1.5">
-          <span class="text-sm font-bold">${{ order.total }}</span>
+          <span class="text-sm font-bold font-mono">{{ formatMoney(order.total) }}</span>
           <span
             :class="[
               getPaymentStatusClass(order.paymentStatus),
@@ -174,6 +174,7 @@
 </template>
 
 <script lang="ts" setup>
+const { formatMoney } = useCurrency();
 const { t } = useI18n();
 
 defineProps<{

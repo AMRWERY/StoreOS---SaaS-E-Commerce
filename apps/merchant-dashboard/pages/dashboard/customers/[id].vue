@@ -49,9 +49,8 @@
             {{ stat.label }}
           </h3>
           <div class="flex items-baseline gap-2">
-            <span v-if="stat.prefix" class="text-xl font-bold text-tx-secondary">{{ stat.prefix }}</span>
             <p class="text-[22px] font-semibold tracking-tight">
-              {{ stat.value }}
+              {{ stat.isMoney ? formatMoney(Number(stat.value)) : stat.value }}
             </p>
           </div>
         </div>
@@ -103,10 +102,7 @@
                   </div>
                   <span class="text-xs font-medium text-tx-secondary text-center">{{ order.date }}</span>
                   <div class="text-end">
-                    <p class="text-[9px] font-semibold text-tx-muted tracking-[0.6px]">
-                      $
-                    </p>
-                    <p class="text-sm font-bold">{{ order.total }}</p>
+                    <p class="text-sm font-bold font-mono">{{ formatMoney(order.total) }}</p>
                   </div>
                 </div>
               </div>
@@ -355,6 +351,7 @@
 </template>
 
 <script lang="ts" setup>
+const { formatMoney } = useCurrency();
 const { t } = useI18n();
 
 const activeTab = ref("Orders");

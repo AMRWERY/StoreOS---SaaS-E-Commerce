@@ -196,7 +196,6 @@
     "inbox": "Social inbox",
     "payouts": "Payouts",
     "billingInvoices": "Invoices & usage",
-    "markets": "Markets",
     "themes": "Themes",
     "blog": "Blog",
     "redirects": "Redirects",
@@ -732,7 +731,7 @@
       "returningCustomers": "Returning Customers",
       "revenuePerformance": "Revenue Performance",
       "dailyVolume": "Daily volume of sales and order counts",
-      "revenueLabel": "Revenue ($)",
+      "revenueLabel": "Revenue (EGP)",
       "ordersLabel": "Orders",
       "product": "Product",
       "sales": "Sales",
@@ -2712,86 +2711,6 @@
         "invoiceNumber": "Invoice",
         "period": "Period"
       },
-      "markets": {
-        "title": "Markets",
-        "subtitle": "Sell in more countries with local currency, language, shipping and payment methods.",
-        "create": "Create market",
-        "primary": "Primary",
-        "countries": {
-          "EG": "Egypt",
-          "SA": "Saudi Arabia",
-          "AE": "United Arab Emirates",
-          "KW": "Kuwait",
-          "QA": "Qatar",
-          "BH": "Bahrain",
-          "OM": "Oman",
-          "JO": "Jordan",
-          "LB": "Lebanon",
-          "SY": "Syria",
-          "IQ": "Iraq",
-          "YE": "Yemen",
-          "PS": "Palestine",
-          "LY": "Libya",
-          "TN": "Tunisia",
-          "DZ": "Algeria",
-          "MA": "Morocco",
-          "MR": "Mauritania",
-          "SD": "Sudan",
-          "SO": "Somalia",
-          "DJ": "Djibouti",
-          "KM": "Comoros"
-        },
-        "language": "Language",
-        "ratePolicy": "Exchange rate",
-        "rounding": "Price rounding",
-        "domain": "Domain strategy",
-        "shippingMethods": "Shipping methods",
-        "paymentMethods": "Payment methods",
-        "lang": {
-          "ar": "Arabic",
-          "en": "English"
-        },
-        "policy": {
-          "auto": "Automatic",
-          "manual": "Manual"
-        },
-        "rules": {
-          "none": "No rounding",
-          "whole": "Nearest whole number",
-          "five": "Nearest 5",
-          "ninetyNine": "End in .99"
-        },
-        "strategy": {
-          "domain": "Own domain",
-          "subfolder": "Subfolder",
-          "subdomain": "Subdomain"
-        },
-        "ship": {
-          "bosta": "Bosta",
-          "aramex": "Aramex",
-          "dhl": "DHL",
-          "pickup": "Store pickup"
-        },
-        "pay": {
-          "cod": "Cash on delivery",
-          "card": "Cards",
-          "fawry": "Fawry",
-          "wallet": "Mobile wallet",
-          "mada": "Mada",
-          "applePay": "Apple Pay"
-        },
-        "empty": "No markets yet",
-        "emptyHint": "Create a market to start selling in another country.",
-        "priceListTitle": "Price list",
-        "priceListHint": "Converted prices use each market's exchange rate and rounding rule.",
-        "product": "Product",
-        "basePrice": "Base price (EGP)",
-        "emptyPrices": "No products to price",
-        "createSubtitle": "Choose a country and set how prices are converted.",
-        "country": "Country",
-        "currency": "Currency",
-        "rate": "Rate (1 EGP equals)"
-      },
       "themes": {
         "title": "Themes",
         "subtitle": "Manage the look of your storefront and switch between themes.",
@@ -4437,7 +4356,7 @@
       "specifications": "Specifications",
       "specificationsContent": "Brushed stainless steel case, genuine leather strap, sapphire crystal glass, 5ATM water resistance.",
       "shippingReturns": "Shipping & Returns",
-      "shippingContent": "Free standard shipping on all orders over $500. Returns accepted within 30 days of purchase."
+      "shippingContent": "Free standard shipping on all orders over EGP 25,000. Returns accepted within 30 days of purchase."
     }
   },
   "layout": {

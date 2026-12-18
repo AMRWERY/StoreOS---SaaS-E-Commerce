@@ -14,7 +14,7 @@ const def: SectionDefinition = {
     iconStyle: 'circle',
     iconColor: '#4f46e5',
     items: [
-      { icon: 'ph:check-bold', title: 'Free shipping', text: 'On every order over $50.' },
+      { icon: 'ph:check-bold', title: 'Free shipping', text: 'On every order over EGP 2,500.' },
       { icon: 'ph:check-bold', title: '30-day returns', text: 'No questions asked.' },
       { icon: 'ph:check-bold', title: 'Secure checkout', text: 'Your payment details stay safe.' },
       { icon: 'ph:check-bold', title: '24/7 support', text: 'We are always here to help.' },

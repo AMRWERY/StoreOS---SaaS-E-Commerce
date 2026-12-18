@@ -143,12 +143,12 @@
                 v-model="product.price"
                 type="number"
                 :label="t('dashboard.products.price')"
-                inputClass="!bg-bg-primary !border-border-default !rounded-xl !ps-9 !pe-5 !py-4 !text-sm focus:!border-brand !outline-none"
+                inputClass="!bg-bg-primary !border-border-default !rounded-xl !ps-14 !pe-5 !py-4 !text-sm focus:!border-brand !outline-none"
               >
                 <template #prefix>
                   <span
                     class="absolute start-5 top-1/2 -translate-y-1/2 text-tx-muted text-sm z-10 pointer-events-none"
-                    >$</span
+                    >EGP</span
                   >
                 </template>
               </LazyVInput>
@@ -157,12 +157,12 @@
                 v-model="product.comparePrice"
                 type="number"
                 :label="t('dashboard.products.compareAt')"
-                inputClass="!bg-bg-primary !border-border-default !rounded-xl !ps-9 !pe-5 !py-4 !text-sm focus:!border-brand !outline-none"
+                inputClass="!bg-bg-primary !border-border-default !rounded-xl !ps-14 !pe-5 !py-4 !text-sm focus:!border-brand !outline-none"
               >
                 <template #prefix>
                   <span
                     class="absolute start-5 top-1/2 -translate-y-1/2 text-tx-muted text-sm z-10 pointer-events-none"
-                    >$</span
+                    >EGP</span
                   >
                 </template>
               </LazyVInput>
@@ -171,12 +171,12 @@
                 v-model="product.cost"
                 type="number"
                 :label="t('dashboard.products.costPerItem')"
-                inputClass="!bg-bg-primary !border-border-default !rounded-xl !ps-9 !pe-5 !py-4 !text-sm focus:!border-brand !outline-none"
+                inputClass="!bg-bg-primary !border-border-default !rounded-xl !ps-14 !pe-5 !py-4 !text-sm focus:!border-brand !outline-none"
               >
                 <template #prefix>
                   <span
                     class="absolute start-5 top-1/2 -translate-y-1/2 text-tx-muted text-sm z-10 pointer-events-none"
-                    >$</span
+                    >EGP</span
                   >
                 </template>
               </LazyVInput>
@@ -196,8 +196,8 @@
                 <span class="text-xs text-tx-secondary font-medium me-2"
                   >{{ t("dashboard.products.profit") }}:</span
                 >
-                <span class="text-lg font-bold text-tx-primary"
-                  >${{ profit }}</span
+                <span class="text-lg font-bold text-tx-primary font-mono"
+                  >{{ formatMoney(profit) }}</span
                 >
               </div>
             </div>
@@ -405,6 +405,7 @@
 </template>
 
 <script lang="ts" setup>
+const { formatMoney } = useCurrency();
 const { t } = useI18n();
 const route = useRoute();
 
@@ -463,9 +464,7 @@ const margin = computed(() => {
   ).toFixed(0);
 });
 
-const profit = computed(() =>
-  (product.value.price - product.value.cost).toFixed(2),
-);
+const profit = computed(() => product.value.price - product.value.cost);
 
 const toggleStatus = (status: string) => (product.value.status = status);
 
